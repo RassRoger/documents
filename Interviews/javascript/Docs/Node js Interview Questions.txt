@@ -1,0 +1,202 @@
+Node js Interview Questions
+
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What is Node.js? Where can you use it?
+
+	Node.js is an open-source, cross-platform JavaScript runtime environment and library to run web applications outside the client’s browser. It is used to create server-side web applications.
+
+-------------------------------------------------------------------------------------------------------------
+
+Why is Node.js Single-threaded?
+
+	Node.js is single-threaded for async processing. By doing async processing on a single-thread under typical web loads, more performance and scalability can be achieved instead of the typical thread-based implementation.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+If Node.js is single-threaded, then how does it handle concurrency?
+
+	Node.js can easily manage more concurrent client requests. The event loop is the processing model's beating heart in Node.js.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain callback in Node.js.
+
+	A callback function is called after a given task. It allows other code to be run in the meantime and prevents any blocking.
+
+-------------------------------------------------------------------------------------------------------------
+
+What are the advantages of using promises instead of callbacks?
+
+	*	The control flow of asynchronous logic is more specified and structured.
+	*	The coupling is low.
+	*	We've built-in error handling.
+	*	Improved readability.
+
+-------------------------------------------------------------------------------------------------------------
+
+How would you define the term I/O?
+
+	Every transfer is an output from one medium and an input into another. The medium can be a physical device, network, or files within a system
+-------------------------------------------------------------------------------------------------------------
+
+What is NPM?
+
+	NPM stands for Node Package Manager, responsible for managing all the packages and modules for Node.js.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What does event-driven programming mean?
+
+	An event-driven programming approach uses events to trigger various functions. An event can be anything, such as typing a key or clicking a mouse button.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is an Event Loop in Node.js?
+
+	Event loops handle asynchronous callbacks in Node.js. It is the foundation of the non-blocking input/output in Node.js, making it one of the most important environmental features.
+
+-------------------------------------------------------------------------------------------------------------
+
+Differentiate between process.nextTick() and setImmediate()?
+
+	*	Tick() postpones the execution of action until the next pass around the event loop
+	*	setImmediate() executes a callback on the next cycle of the event loop and returns control to the event loop for any I/O operations.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is an EventEmitter in Node.js?
+
+	EventEmitter is a class that holds all the objects that can emit events
+	Whenever an object from the EventEmitter class throws an event, all attached functions are called upon synchronously
+
+-------------------------------------------------------------------------------------------------------------
+
+What are the two types of API functions in Node.js?
+
+	*	Asynchronous, non-blocking functions
+	*	Synchronous, blocking functions
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the package.json file?
+
+	The package.json file is the heart of a Node.js system. This file holds the metadata for a particular project. The package.json file is found in the root directory of any Node application or module
+
+-------------------------------------------------------------------------------------------------------------
+
+How do you create a simple Express.js application?
+
+	*	The request object represents the HTTP request and has properties for the request query string, parameters, body, HTTP headers, and so on
+	*	The response object represents the HTTP response that an Express app sends when it receives an HTTP request
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What are streams in Node.js?
+
+Streams are objects that enable you to read data or write data continuously.
+
+There are four types of streams:
+
+	Readable – Used for reading operations
+
+	Writable − Used for write operations
+
+	Duplex − Can be used for both reading and write operations
+
+	Transform − A type of duplex stream where the output is computed based on input
+
+-------------------------------------------------------------------------------------------------------------
+
+What is REPL in Node.js?
+
+	*	REPL stands for Read Eval Print Loop, and it represents a computer environment. It’s similar to a Windows console or Unix/Linux shell in which a command is entered. 
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the control flow function?
+	
+	The control flow function is a piece of code that runs in between several asynchronous function calls.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+How does control flow manage the function calls?
+
+	*	Control the order of execution
+	*	Collect data
+	*	Limit concurrency
+	*	Call the next step in a program 
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the difference between fork() and spawn() methods in Node.js?
+
+	fork()
+
+	1.-	fork() is a particular case of spawn() that generates a new instance of a V8 engine.
+
+	2.-	Multiple workers run on a single node code base for multiple tasks.
+
+	spawn()
+
+	1.-	Spawn() launches a new process with the available set of commands.
+
+	2.-	This method doesn’t generate a new V8 instance, and only a single copy of the node module is active on the processor.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the buffer class in Node.js?
+
+	Buffer class stores raw data similar to an array of integers but corresponds to a raw memory allocation outside the V8 heap. Buffer class is used because pure JavaScript is not compatible with binary data
+
+-------------------------------------------------------------------------------------------------------------
+
+What is piping in Node.js?
+
+	Piping is a mechanism used to connect the output of one stream to another stream. It is normally used to retrieve data from one stream and pass output to another stream
+
+-------------------------------------------------------------------------------------------------------------
+
+What is callback hell?
+
+	Callback hell, also known as the pyramid of doom, is the result of intensively nested, unreadable, and unmanageable callbacks, which in turn makes the code harder to read and debug
+	
+	improper implementation of the asynchronous logic causes callback hell
+
+-------------------------------------------------------------------------------------------------------------
+
+What is a reactor pattern in Node.js?
+
+	A reactor pattern is a concept of non-blocking I/O operations. This pattern provides a handler that is associated with each I/O operation. 
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain the concept of middleware in Node.js.
+
+	Middleware is a function that receives the request and response objects. Most tasks that the middleware functions perform are:  
+
+		*	Execute any code
+		*	Update or modify the request and the response objects
+		*	Finish the request-response cycle
+		*	Invoke the next middleware in the stack
+
+-------------------------------------------------------------------------------------------------------------
+
+What are the different types of HTTP requests?
+
+	HTTP defines a set of request methods used to perform desired actions. The request methods include:
+
+	GET: Used to retrieve the data
+
+	POST: Generally used to make a change in state or reactions on the server
+
+	HEAD: Similar to the GET method, but asks for the response without the response body
+
+	DELETE: Used to delete the predetermined resource

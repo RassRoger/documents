@@ -1,0 +1,132 @@
+Angular Services
+
+Dependency injection in Angular
+
+	*	Use Angular DI to increase flexibility and modularity in your applications.
+
+	*	The @Injectable() decorator specifies that Angular can use this class in the DI system. 
+	*	The metadata, providedIn: 'root', means that is visible throughout the application.
+
+-------------------------------------------------------------------------------------------------------------
+
+Injecting services
+
+	*	To inject a dependency in a component's constructor(), supply a constructor argument with the dependency type. 
+
+-------------------------------------------------------------------------------------------------------------
+
+Dependency providers
+
+	*	By configuring providers, you can make services available to the parts of your application that need them.
+
+-------------------------------------------------------------------------------------------------------------
+
+Specifying a provider token
+
+	*	If you specify the service class as the provider token, the default behavior is for the injector to instantiate that class with new.
+
+-------------------------------------------------------------------------------------------------------------
+
+Hierarchical injectors
+
+	Two injector hierarchies
+		
+		There are two injector hierarchies in Angular:
+
+			*	ModuleInjector hierarchy—configure a ModuleInjector in this hierarchy using an @NgModule() or @Injectable() annotation.
+
+			*	ElementInjector hierarchy—created implicitly at each DOM element. An ElementInjector is empty by default unless you configure it in the providers property on @Directive() or @Component().
+
+
+		ModuleInjector
+
+			The ModuleInjector can be configured in one of two ways:
+
+				*	Using the @Injectable() providedIn property to refer to @NgModule(), or root.
+				*	Using the @NgModule() providers array.
+
+		ElementInjector
+
+				*	Angular creates ElementInjectors implicitly for each DOM element.
+				*	Providing a service in the @Component() decorator using its providers or viewProviders property configures an ElementInjector. For example, the following TestComponent configures the ElementInjector by providing the service as follows:
+
+					@Component({
+					  ...
+					  providers: [{ provide: ItemService, useValue: { name: 'lamp' } }]
+					})
+					export class TestComponent
+
+-------------------------------------------------------------------------------------------------------------
+
+Resolution modifiers
+
+
+	*	Angular's resolution behavior can be modified with @Optional(), @Self(), @SkipSelf() and @Host(). 
+
+	Types of modifiers
+		
+		Resolution modifiers fall into three categories:
+
+		What to do if Angular doesn't find what you're looking for, that is @Optional()
+		Where to start looking, that is @SkipSelf()
+		Where to stop looking, @Host() and @Self()
+
+		*	Additionally, you can combine all of the modifiers except @Host() and @Self() and of course @SkipSelf() and @Self().
+
+		*	@Optional()
+
+			@Optional() allows Angular to consider a service you inject to be optional. This way, if it can't be resolved at runtime, Angular resolves the service as null, rather than throwing an error.
+
+		*	@Self()
+			
+			Use @Self() so that Angular will only look at the ElementInjector for the current component or directive.
+
+			A good use case for @Self() is to inject a service but only if it is available on the current host element. To avoid errors in this situation, combine @Self() with @Optional().
+
+		*	@SkipSelf()
+
+			@SkipSelf() is the opposite of @Self(). With @SkipSelf(), Angular starts its search for a service in the parent ElementInjector, rather than in the current one. 
+
+			@SkipSelf() with @Optional()
+				Use @SkipSelf() with @Optional() to prevent an error if the value is null. 
+
+		*	@Host()
+			
+			@Host() lets you designate a component as the last stop in the injector tree when searching for providers. Even if there is a service instance further up the tree, Angular won't continue looking. 
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Dependency injection (DI)
+
+	*	DI is wired into the Angular framework and used everywhere to provide new components with the services or other things they need. Components consume services; that is, you can inject a service into a component, giving the component access to that service class.
+
+	Providing services
+
+		*	You must register at least one provider of any service you are going to use. The provider can be part of the service's own metadata, making that service available everywhere, or you can register providers with specific modules or components.
+		You register providers in the metadata of the service (in the @Injectable() decorator), or in the @NgModule() or @Component() metadata.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

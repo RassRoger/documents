@@ -1,0 +1,13 @@
+Say and Tell
+
+With 'tell' we NEED the object (e.g. 'me', 'you', 'her').
+With 'say' we CAN'T use the object (e.g. 'me', 'them', 'us').
+
+
+	Julie said (that) she'd come to the party.
+	I said (that) I was going to bed early.
+	He told me (that) he loved living in London.
+	They told John (that) they would arrive at six.
+
+
+(We can also use 'tell' in reported orders. In this case, 'tell' is followed by a direct object and 'to + infinitive': 'She told me to sit down'. You can learn more about this here).

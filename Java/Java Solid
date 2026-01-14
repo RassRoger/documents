@@ -1,0 +1,63 @@
+Java Solid
+
+	S: Single responsibility principle o Principio de responsabilidad única
+	O: Open/closed principle o Principio de abierto/cerrado
+	L: Liskov substitution principle o Principio de sustitución de Liskov
+	I: Interface segregation principle o Principio de segregación de la interfaz
+	D: Dependency inversion principle o Principio de inversión de dependencia
+
+	S: Principio de responsabilidad úni
+
+
+		*	Como su propio nombre indica, establece que una clase, componente o microservicio debe ser responsable de una sola cosa (el tan aclamado término “decoupled” en inglés). Si por el contrario, una clase tiene varias responsabilidades, esto implica que el cambio en una responsabilidad provocará la modificación en otra responsabilidad.
+
+
+
+Single Reponsability principle
+
+	*	there should neverbe more than one reason for a class to change
+
+	*	One class is adressing only a specific concern
+
+	*	Practicaly you need to separate each responsability for each class example store in a class, validations other class and the busisnes logic in other.
+
+
+Open Close Principle
+
+	*	Software Entities (Classes, modules, Methods, etc) Should be open for extension, but closed for modification 
+
+	*	The essence for Open and close is use iheritance to we have a base class for it close modificaion and open for extend functionality
+
+Liskov Substitution Principle
+
+	*	We should be to substitute base class object with child class objects and this should not alter behavior / characteristics of program
+
+	*	You need to separate the responsabilities of inheritence classes, because their behavior can be diferent o we can expected other result. We can replace the inherintance for interface
+
+Interface Segregation Principle
+
+	*	Clients should not be forced to depend upon interfaces that they don't use
+
+	*	When we use interfaces, we need to insurance that we will use whole methods for all our implemantation of that interface
+
+
+Dependency Inversion Principle 
+
+	a)	High level modules should not depend upon low level modules. Both should depend upon abstractions
+
+	b)	Abstractions should not depend upon details. Details should depend upon abstractions
+
+	*	Its the module that implement bussisnes rules
+
+
+
+
+
+
+Solid
+
+S	-->		A class should have only single responsibility and should have one and only one reason for change
+O	-->		A class should be open for extension and close for modification
+L	-->		Objects in a program should be replaceable with instances of their subtypes without altering the correctness of program
+I	-->		Segregate interfaces as per the requeriments of program, rather than one general purposes implementation
+D	-->		Should depend on abstractions rather than concrete implementations.	

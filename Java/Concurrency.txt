@@ -1,0 +1,44 @@
+Concurrency
+
+Why Use Threads?
+
+	Improved Application Performance: By allowing multiple operations to run concurrently, threads can significantly improve the performance of high-load applications.
+
+	Better Resource Utilization: Threads utilize the CPU more efficiently by performing background operations while the main thread continues its primary tasks.
+
+	Asynchronous Behavior: Threads enable asynchronous processing, where a task can run in the background and notify the main thread upon completion.
+
+
+Thread Lifecycle in Java
+
+Understanding the thread lifecycle is crucial for proper thread management. A thread in Java goes through several states:
+
+	New: When a thread instance is created, it’s in the new state.
+
+	Runnable: Once the start() method is invoked, the thread enters the runnable state, where it's ready to run and waiting for CPU allocation.
+
+	Running: The thread is currently executing.
+
+	Blocked/Waiting: The thread might be waiting for resources or for another thread to perform a task.
+
+	Terminated: The thread’s run method completes, and the thread is terminated.
+
+
+Creating and Starting Threads
+
+As previously mentioned, there are two primary ways to create a thread in Java: extending the Thread class and implementing the Runnable interface. Here’s a deeper look:
+
+	Extending the Thread Class: When you extend the Thread class, your class inherits all the thread properties and methods. It's a straightforward approach but less flexible as it doesn't allow extending any other class.
+	
+	Implementing the Runnable Interface: Implementing the Runnable interface is more flexible. It allows your class to extend other classes. Also, it's a better choice for objects that perform complex operations and need to extend other classes.
+
+Challenges with Threads
+
+	While powerful, threads come with challenges:
+
+	Thread Safety: When threads share resources, ensuring that they don’t interfere with each other is crucial.
+
+	Deadlocks: A deadlock can occur when two or more threads are waiting indefinitely for each other’s resources.
+
+	Resource Management: Creating too many threads can lead to excessive consumption of memory and processing power, slowing down the entire system.
+

@@ -1,0 +1,96 @@
+JAVA
+
+Imperative programming
+
+defining every single detail about your implementation
+
+Declarative
+
+you write code that describes what you want, but not necessarily how to get it 
+
+Use streams and collections 
+
+Interfaces Funcinales
+
+A functional interface has only one abstract method, but it can have multiple default methods.
+@FunctionalInterface Annotation is used to ensure an interface can’t have more than one abstract method. The use of this annotation is optional.
+The functional interface has been introduced in Java 8 to support the lambda expression in java 8.
+Java 8 Collections API has been rewritten, and a new Stream API is introduced that uses a lot of functional interfaces.
+
+
+Predicate<T>		-->		Toma un argumento y retorna un boleano. Es llamado con el metodo test(T);
+BiPredicate<T, U>	-->		Acepta dos argumentos y retorna un boleano. Es llamado con el argumento test(T, U);
+Function<T, U>		-->		Acepta un argumento y retorna un resultado. Es llamado con el metodo apply(T);
+BiFunction<T, U, R>	-->		Acepta dos argumentos y retorna un resultado. Es llamado con el metodo apply(T, U).
+UnaryOperator<T>	-->		Acepta un argumento y retorna un resultado del mismo tipo. Es llamado con el metodo apply(T, U).
+BinaryOperator<T>	-->		Acepta dos argumentos del mismo tipo y retorna un argumento del mismo tipo. Es lllamado con el metodo apply(T, U).
+Supplier<String>	-->		No acepta ningun argumento y retorna un resultado. Es llamado con el metodo get().
+Consumer<T>			-->		Toma un argumento y no retorna nada. Es llamado con el metodo accept(T);
+
+Lambda
+
+Lambdas Are Like Closures
+
+Lambda is equivalent to function(method) without a name.
+It is also referred as anonymous functions.
+Lambdas are not tied to any class or methods.
+Lambda can be assigned to a variable and passed around.
+
+Enables functional or declarative programming.
+Readable and concise code.
+Easier to use API and in built libraries.
+Enables support for parallel processing.
+
+() contains the parameters/arguments for a lambda function.
+-> Also known as arrow operator separates inputs from the processing logic.
+{} Braces holds the body which has processing logic.
+
+public class SampleLambdaImpl {
+
+    public static void main(String[] args) {
+        StringLength legthLambda = (String s) -> s.length();
+        System.out.println(legthLambda.getLength("Hello World")); //11
+    }
+
+    interface StringLength{
+        int getLength(String s);
+    }
+}
+
+
+Inversion of Control (IoC) or Dependency Injection (DI)
+
+Dependency injection is also known as inversion of control. Instead of java class obtaining their dependencies from the container, it is the container who is injecting the dependencies in the java class. So there is an inversion of control.
+
+Spring vs Spring Boot: Differences in Development
+You can develop a Spring-based application with or without Spring Boot. So what are the differences?
+Development without Spring Boot:
+Lots of XML configs and/or Java-based configurations
+Managing versions of dependencies is nightmare
+Apps run on an external server (deployed as WAR)
+Lots of time spent on configuration and writing boilerplate code
+Project setup time: HIGH
+Development with Spring Boot:
+No XML configuration
+Use starter dependencies that greatly simplify dependency management
+Stand-alone apps with embedded server (executable JAR)
+Automatically configure Spring and 3rd party libraries with sensible defaults
+Project setup time: SUPER QUICK
+
+400 Bad Request – client sent an invalid request, such as lacking required request body or parameter
+401 Unauthorized – client failed to authenticate with the server
+403 Forbidden – client authenticated but does not have permission to access the requested resource
+404 Not Found – the requested resource does not exist
+412 Precondition Failed – one or more conditions in the request header fields evaluated to false
+500 Internal Server Error – a generic error occurred on the server
+503 Service Unavailable – the requested service is not available
+
+-------------------------------------------------------------------------------------------------------------------
+
+
+disert
+appetizer       -->     aperitivo
+accurate        -->     preciso
+
+debriefing
+

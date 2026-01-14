@@ -1,0 +1,124 @@
+PREGUNTAS Y RESPUESAS DE SPRING:
+
+- DIFERENCIA ENTRE SPRINGBOOT Y SPRING
+	- Spring boot es un proyecto spring pero con autoconfiguracion, servidor embebido y ya no necesita los archivos XML de configuracion.
+
+- QUE ES UN BEAN
+	- Es una pieza de software que representa un objeto en spring, tienen un ciclo de vida y son reutilizables.
+
+- QUE ES UN AMBITO DE UN BEAN
+	- Define el ciclo de vida del BEAN y se definen con @SCOPE
+	- Los disponibles son: SINGLETON, PROTOTYPE, REQUEST, SESSION, APPLICATION, WEBSOCKET
+
+- QUE SON LOS STARTES EN SPRING BOOT:
+	- Es una utilidad que facilita la creacion de un proyecto y configuracion de aplicaciones, se añaden todas las depenrencias necesarias, por ejemplo DATA, JPA, KAFKA, ETC.
+
+- PRINCIPALES VERBOS HTTP EN SPRING:
+	- Parte de SPRING MVC:
+	- @GetMapping @PostMapping @PutMapping @DeleteMapping @PatchMapping
+
+- DIFERENCIA ENTRE HIBERNATE Y JPA:
+	- JPA es el Java Persistance API con interfaces ya definidas para la persistencia de datos (CRUD)
+	- Hibernate es una implementacion particular de JPA (Spring usa por defecto)
+
+- SPRING INITIALIZR
+	- Plataforma online para la creacion de proyectos en spring boot, descarga un .rar que luego se importa al IDE de preferencia IntelliJ, STS o Eclipe.
+	
+- ESTEREOTIPOS:
+	- Son 4, @Service @Repository @Controller y @Component
+	- @Component permite que spring reconosca este componente como un bean de spring mismo.
+	- @Repository ayuda a implementar el repositorio para el acceso a datos.
+	- @Service: gestiona las operaciones de negocio
+	- @Controller: Gestion de comunicacion entre usuario y aplicacion.
+	
+- @RESTCONTROLLER:
+	- Es un controlador pero especifico para APIREST usando SPRING MVC, combina el @controller con @responsebody
+	
+- SPRING AOP:
+	- AOP: Programacion orientada a aspectos
+	- Permite crear aspectos en la aplicacion para ser usados de forma transversal.
+	
+- @PROFILE:
+	- Usa beans en particular para definir el perfil activo en spring, dev, qa, prod
+	
+- @SpringBootConfiguration
+	- Se ubica en la clase principal de un proyecto Spring
+	- Combina las anotaciones de @Configuration, @EnableAutoConfiguration y @ComponentScan
+
+- QUE PATRONES ESTAN PRESENTES EN SPRING / SPRING BOOT
+	- Creacional: SINGLETON
+	- Estructural: Proxy
+	- Comportamiento: Cache, template
+	
+- @TRANSACTIONAL
+	- Permite ejecutar metodos select o insert pero al punto que si algo sale mal, el estado del mismo queda  en su estado inicial.
+	
+- INYECCION DE DEPENDENCIAS
+	- Separa responsabilidades haciendo que el codigo sea desacoplado, en spring cuando inicia se cargan los beans y luego son inyectados con la anotacion @Autowired.
+	
+- FORMAS DE INYECCION DE DEPENDENCIAS:
+	- Inyeccion por atributo
+	- Inyeccion por setter
+	- Inyeccion por constructor.
+	
+- @VALUE
+	- Permite leer configuraciones y colocarla en la propiedades anotada.
+	
+- PUERTO POR DEFECTO SPRING:
+	- 8080
+	
+- SPRING ACTUATOR:
+	- Libreria para herramientas de monitoreo de un API REST
+	- Habilita endpoint para ser usado:	
+		/env -- muestra las variables de entorno de la app
+		/info -- provee informacion sobre la app spring ejecutandose
+		/loggers -- provee acceso a los logs de la aplicacion
+		/health -- muestra la salud de la app
+		/beans -- muestra los beas disponibles.
+		/heapdump -- Gets a heapdump of the JVM
+	
+- SPRING CLOUD:
+	- Implementacion de springboot para soluciones de microservicios, Config y ApiGateway
+
+
+
+1xx (100-199)
+
+	Informational
+
+	102 - Processing - Server has received the request and is processing.
+
+2xx (200-299)
+
+	Success	
+
+	200 - OK - Request completed successfully.
+	201 - Created - New resource created successfully.
+
+3xx (300-399)
+
+	Redirection
+
+	301 - Moved Permanently - The URL of requested resource has been changed permanently and the new URL is given in the response.
+
+4xx (400-499)
+
+	Client Error
+
+	400 - Bad Request - Request is invalid.
+	401 - Unauthorized - No authentication token or token expired.
+	403 - Forbidden - No permission to access the requested resource.
+	404 - Not Found - Requested resource was not found.
+
+5xx (500-599)
+
+	Server Error
+
+	500 - Internal Server Error - An internal error on the server side.
+	503 - Service Unavailable - Server is unavailable.
+	504 - Gateway Timeout - Server is acting as a gateway and cannotget a timely response from upstream server.
+
+
+-----------------------------------------------------------------------
+https://roivers.mx/wedding
+https://roivers.mx/wedding

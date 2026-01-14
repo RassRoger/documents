@@ -1,0 +1,29 @@
+String Pool
+
+	String Pool in Java is a pool of Strings that is stored in Java Heap Memory.
+
+	To create a String object in Java, there are two ways:
+
+	*	Using the new operator.
+
+		String s1 = new String("Joey");
+
+	*	Using a string literal or constant expression.
+
+		String s1 = "Joey";
+
+	String is immutable in Java.
+
+	The + operator is overloaded for String. We can use it to concatenate two strings. Although internally it uses StringBuffer to perform this action.
+
+	Two Strings are equal only if they have the same character sequence. The equals() method is case sensitive. If you are looking for case insensitive checks, you should use equalsIgnoreCase() method.
+
+	FlyWeight Pattern
+
+	String vs StringBuffer vs StringBuilder
+
+		StringBuffer and StringBuilder are mutable objects in Java. They provide append(), insert(), delete(), and substring() methods for String manipulation.
+
+		* 	String is immutable whereas StringBuffer and StringBuilder are mutable classes.
+		* 	StringBuffer is thread-safe and synchronized whereas StringBuilder is not. That’s why StringBuilder is faster than StringBuffer.
+		*	For String manipulations in a non-multi threaded environment, we should use StringBuilder else use StringBuffer class.

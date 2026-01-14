@@ -1,0 +1,36 @@
+Java Operators
+
+Operator			Usage			Description
+
++					a + b			Adds a and b
++					+a				Promotes a to int if it's a byte, short, or char
+-					a - b			Subtracts b from a
+-					-a				Arithmetically negates a
+*					a * b			Multiplies a and b
+/					a / b			Divides a by b
+%					a % b			Returns the remainder of dividing a by b (the modulus operator)
+++					a++				Increments a by 1; computes the value of a before incrementing
+++					++a				Increments a by 1; computes the value of a after incrementing
+--					a--				Decrements a by 1; computes the value of a before decrementing
+--					--a				Decrements a by 1; computes the value of a after decrementing
++=					a += b			Shorthand for a = a + b
+-=					a -= b			Shorthand for a = a - b
+*=					a *= b			Shorthand for a = a * b
+%=					a %= b			Shorthand for a = a % b
+
+
+Relational and conditional operators
+
+Operator			Usage						Returns true if…
+>					a > b						a is greater than b
+>=					a >= b						a is greater than or equal to b
+<					a < b						a is less than b
+<=					a <= b						a is less than or equal to b
+==					a == b						a is equal to b
+!=					a != b						a is not equal to b
+&&					a && b						a and b are both true, conditionally evaluates b (if a is f alse, b is not evaluated)
+||					a || b						a or b is true, condition ally evaluates b (if a is true, b is not evaluated)
+!					!a							a is false
+&					a & b						a and b are both true, always evaluates b
+|					a |	b						a or b is true, always evaluates b
+^					a ^ b						a and b are different	

@@ -1,0 +1,85 @@
+Maven
+
+	*	Build tool
+	*	Project management tool
+
+	Common probles and activities
+
+		*	Multiple Jars
+		*	Dependencies and versions
+		*	Project structure
+		*	Building, publishing and deploying
+
+
+mvn --version
+mvn archetype:generate
+
+mvn compile
+mvn package
+
+
+Understanding Archetypes
+
+	*	Proyect Template (Build the structure proyect)
+		*	Folder Structure
+		*	pom.mxl
+			*	Maven co-ordinate
+			*	Matedata
+			*	Build information
+			*	Resources an dependecies
+
+	*	Build
+
+Maven Build
+
+	*	Build cycle
+	*	Consist of phases
+	*	Default behavior of phases
+	*	Specify the build phase you need. Previous phase automatically run
+
+	Some Phases
+
+		*	Validate
+		*	Compile
+		*	test
+		*	package
+		*	install
+		*	deploy 
+
+
+pull up	-->	subir
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

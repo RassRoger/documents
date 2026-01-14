@@ -1,0 +1,989 @@
+Interview
+
+
+
+Object: 
+
+	Object is a group of variables and methods that define its behavior
+
+Class: 
+
+	A class is object definition and you can create instances of this class
+
+
+OOP Concepts
+
+Abstraction: 
+
+	It is the ability of hide its internal detail, only it show us its implemantation.
+
+Inheritance: 
+
+	Inheritance is the mechanism that allows one class to acquire all the properties from another class by inheriting the class.
+	We call the inheriting class a child class and the inherited class as the superclass or parent class.
+
+	Single Inheritance
+	Multi level Inheritance
+	Herarchical Inheritance
+
+
+Polymorphism: 
+
+	In Java, this refers to the ability for a variable, object, or function to have multiple forms. Overloading and overriding methods are utilized to achieve polymorphism.
+
+Encapsulation: 
+
+	Encapsulation is hiding the state or internal representation of an object from the consumer of an API and providing publicly accessible methods bound to the object for read-write access. This allows for hiding specific information and controlling access to internal implementation.
+	One of the defining characteristics of encapsulation is that it limits access to a class's attribute data and implementation details,  use access modifiers that specify the type of access permitted at the class and member levels.
+
+
+	public class Car {
+
+    // ...
+    private int speed;
+
+    public int getSpeed() {
+        return color;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+    // ...
+}
+
+
+
+-------------------------------------------------------------------
+
+Diference between iheritance and polymorphism
+
+Inheritance
+
+	1.-	It is basically applied to classes.
+	2.-	Inheritance supports the concept of reusability and reduces code length in object-oriented programming.
+
+Polymorfhism
+
+	1.-	Whereas it is basically applied to functions or methods.
+	2.-	Polymorphism allows the object to decide which form of the function to implement at compile-time (overloading) as well as run-time (overriding).
+
+
+-------------------------------------------------------------------
+
+Explain abstract class and abstract method.
+
+Abstract class: 
+	This class can never be instantiated i.e., objects of abstract classes cannot be created. There can be both regular and abstract methods in an abstract class. Abstract classes are declared using the abstract keyword. It is necessary to extend (inherit) the abstract class. The subclass of an abstract class, i.e., the class inherited from it, usually implements all of the abstract methods of the parent class (abstract class).
+
+Abstract method: 
+	Abstract methods can only be used in abstract classes, and they do not have bodies. The body of the abstract method is provided by the subclass. The abstract keyword is also used for abstract methods.
+
+	Example
+
+abstract class InterviewBit
+{
+   // Abstract method (does not have a body)
+   abstract void Products();
+    
+   // regular method
+   void method();
+    {
+      ...
+    }
+}
+
+--------------------------------------------------------------
+
+Synchronization in Java
+
+* synchrnized methods only can have one thread execute it inside, it can be for method, block
+
+
+
+--------------------------------------------------------------
+
+
+State the difference between HashMap and HashTable.
+
+	*	Both HashMaps and Hashtables store data in the key-value form.
+
+
+HashMap
+
+	*	It is non-synchronized. As a result, two or more threads can access the HashMap data at the same time.
+
+	*	This is not thread-safe, so it cannot be shared among many threads without proper synchronization.
+
+	*	In a hashmap, there can be one null key and any number of null values.
+
+	*	HashMap values are iterated by using an iterator.
+
+	*	Since HashMaps are unsynchronized, they are faster and use less memory than Hashtables. 
+
+HashTable
+
+	*	It is synchronized. As a result, only one thread can access the Hashtable data at a time.
+
+	*	It is thread-safe, so it can be shared among many threads.
+
+	*	Hashtables do not allow null keys or null values.
+
+	*	A HashTable, however, also includes an Enumerator along with Iterator for traversing/iterating the value stored in it.
+
+	*	Since Hashtables are synchronized, they are slow and use more memory than HashMaps. But, it eliminates the need to write extra code for synchronization.
+
+
+
+-----------------------------------------------------------------------
+
+
+What is the purpose of the final, finally, and finalize keyword?
+
+Final: 
+
+*	Final is a reserved keyword in Java that can be used in multiple contexts to define an entity. Final variables have fixed values, i.e. they cannot be changed after they have been assigned. Depending on whether it is used for a variable, a class, or a method, the final keyword has different meanings.
+
+	*	Final Variable: Once a final variable has been initialized, its value cannot be changed.
+	*	Final Method: A subclass cannot override the final method. Declaring a method final means that it cannot be overridden.
+	*	Final Class: When a class is final, it cannot be subclassed. Declaring a class final means that we cannot extend or make a subclass of it in any way.
+
+Finally: 
+
+*	Finally is a keyword that is used in conjunction with a try/catch block and ensures that a section of code will be executed, regardless of whether an exception is handled or not. It executes important code such as resource cleanup or releasing memory usage.
+
+Finalize:
+
+*	A garbage collector always calls the finalize method just before it deletes or destroys an object to perform cleanup activities. The clean-up activity means closing resources associated with that object, such as databases and network connections, or de-allocating resources. It is defined in the Object class.
+
+
+-----------------------------------------------------------------------
+
+Can you explain the difference between ArrayList and Vector?
+
+ArrayList
+
+	*	By default, ArrayList is not synchronized. This means that ArrayList can be used by multiple threads simultaneously. 
+
+	*	ArrayList increases its size by 50% if the number of elements exceeds its maximum capacity.
+
+	*	Since ArrayLists are unsynchronized, they are faster as compared to vectors.
+
+	*	The iterator interface can be used to traverse the elements of the ArrayList.
+
+Vector
+
+	*	It is synchronized. This means that Vector can be used by only one thread at a  time.
+
+	*	Vector increases its size by 100% if the number of elements exceeds its maximum capacity.
+
+	*	Since Vectors are synchronized, they are slower as compared to ArrayLists.
+
+	*	Both the Enumeration interface and Iterator interface can be used to traverse the elements of Vector.
+
+
+-----------------------------------------------------------------------
+
+What are checked and unchecked exceptions? What are their differences?
+
+A checked exception is caught at compile time. For example IOException, and SQLException.
+
+An unchecked exception is caught at runtime. For example Arithmetic, NullPointer, OutOfBounds.
+
+
+-----------------------------------------------------------------------
+
+Is Java a pass-by-value or reference?
+
+Java strictly enforces pass-by-value. Passing the parameters by using pass-by-values does not affect/alter the original variable. 
+
+
+-----------------------------------------------------------------------
+
+Volatile
+
+
+Using volatile is yet another way (like synchronized, atomic wrapper) of making class thread-safe.
+
+volatile keyword here makes sure that the changes made in one thread are immediately reflect in other thread
+
+Mutual Exclusion: It means that only one thread or process can execute a block of code (critical section) at a time.
+
+Visibility: It means that changes made by one thread to shared data are visible to other threads.
+
+Volatile variables have the visibility features of synchronized but not the atomicity features. 
+
+
+-----------------------------------------------------------------------
+
+Can you explain each word from public static void main(String args[])?
+
+Public: 
+*	It is an Access modifier that specifies where and who can access the method. When you make a method non-public, it will not be executed by any program, since there are certain restrictions on access.
+
+Static: 
+*	At the beginning of the Java runtime, there are no objects of the class defined. As main() is static, the JVM (Java Virtual Machine) can invoke it without having to instantiate (without creating the object) the class. Furthermore, this prevents the unnecessary consumption of memory by objects that are declared only for calling main() methods by the JVM.
+
+Void: 
+*	Every method in Java must provide a return type. Because Java's main method returns nothing, its return type is void. A Java program terminates once the main() method has terminated. Therefore, the main() method cannot return any value, as the JVM cannot do anything with its return value.
+
+Main:  
+*	It's the name of Java's main method. The JVM searches for this identifier as the starting point for the Java program.
+
+String[] args: 
+*	In Java, the main method takes only one argument of the type String array. These arguments are also known as Java command line arguments.
+
+
+-----------------------------------------------------------------------
+
+Difference between Heap and Stack Memory in java. And how java utilizes this.
+
+	*	Stack memory is the portion of memory that was assigned to every individual program.
+	*	Heap memory is the portion that was not allocated to the java program but it will be available for use by the java program when it is required, mostly during the runtime of the program.
+		*	When we write a java program then all the variables, methods, etc are stored in the stack memory.
+		*	When we create any object in the java program then that object was created in the heap memory. And it was referenced from the stack memory.
+
+-----------------------------------------------------------------------
+
+JIT Compiler
+
+It is used for improving the performance during run time.
+
+
+-----------------------------------------------------------------------
+
+Can you tell the difference between equals() method and equality operator (==) in Java?
+
+
+equals()
+
+	*	This is a method defined in the Object class. 
+	*	This method is used for checking the equality of contents between two objects as per the specified business logic.
+
+==
+
+	*	It is a binary operator in Java.
+	*	This operator is used for comparing addresses (or references), i.e checks if both the objects are pointing to the same memory location.
+
+
+-----------------------------------------------------------------------
+
+Briefly explain the concept of constructor overloading
+
+	*	Constructor overloading is the process of creating multiple constructors in the class consisting of the same name with a difference in the constructor parameters.
+
+
+
+-----------------------------------------------------------------------
+
+Comment on method overloading and overriding 
+
+*	Method overloading is made possible by introducing different methods in the same class consisting of the same name.
+
+*	Method overriding is the concept in which two methods having the same method signature are present in two different classes in which an inheritance relationship is present. 
+
+-----------------------------------------------------------------------
+
+Explain the use of final keyword in variable, method and class.
+
+Final Variable
+
+	*	the value can’t be modified once it has been assigned.
+
+Final Method
+
+	*	cannot be overridden by its children's classes.
+
+Final Class
+
+	*	No classes can be inherited
+
+
+-----------------------------------------------------------------------
+
+When can you use super keyword?
+
+	*	The super keyword is used to access hidden fields and overridden methods or attributes of the parent class.
+
+
+-----------------------------------------------------------------------
+
+Difference between static methods, static variables, and static classes in java.
+
+*	Static Methods and Static variables are those methods and variables that belong to the class of the java program, not to the object of the class. This gets memory where the class is loaded. And these can directly be called with the help of class names.
+
+*	Static classes - A class in the java program cannot be static except if it is the inner class. If it is an inner static class, then it exactly works like other static members of the class.
+
+
+-----------------------------------------------------------------------
+
+What is the main objective of garbage collection?
+
+*	The main objective of this process is to free up the memory space occupied by the unnecessary and unreachable objects during the Java program execution by deleting those unreachable objects.
+
+-----------------------------------------------------------------------
+
+How would you differentiate between a String, StringBuffer, and a StringBuilder?
+
+String 
+
+	Sequence of characteres that represent a string
+
+Storage area: 
+
+	*	In string, the String pool serves as the storage area. For StringBuilder and StringBuffer, heap memory is the storage area.
+
+Mutability: 
+
+	*	A String is immutable, whereas both the StringBuilder and StringBuffer are mutable.
+
+Efficiency: 
+
+	*	It is quite slow to work with a String. However, StringBuilder is the fastest in performing operations. The speed of a StringBuffer is more than a String and less than a StringBuilder. (For example appending a character is fastest in StringBuilder and very slow in String because a new memory is required for the new String with appended character.)
+
+Thread-safe: 
+	*	In the case of a threaded environment, StringBuilder and StringBuffer are used whereas a String is not used. However, StringBuilder is suitable for an environment with a single thread, and a StringBuffer is suitable for multiple threads.
+
+-----------------------------------------------------------------------
+
+Using relevant properties highlight the differences between interfaces and abstract classes.
+
+Availability of methods: 
+*	Only abstract methods are available in interfaces, whereas non-abstract methods can be present along with abstract methods in abstract classes.
+
+Variable types: 
+*	Static and final variables can only be declared in the case of interfaces, whereas abstract classes can also have non-static and non-final variables.
+
+Inheritance: 
+*	Multiple inheritances are facilitated by interfaces, whereas abstract classes do not promote multiple inheritances.
+
+Data member accessibility: 
+*	By default, the class data members of interfaces are of the public- type. Conversely, the class members for an abstract class can be protected or private also.
+
+Implementation: 
+*	With the help of an abstract class, the implementation of an interface is easily possible. However, the converse is not true;
+
+
+-----------------------------------------------------------------------
+
+What makes a HashSet different from a TreeSet?
+
+Although both HashSet and TreeSet are not synchronized and ensure that duplicates are not present, there are certain properties that distinguish a HashSet from a TreeSet.
+
+Implementation: 
+*	For a HashSet, the hash table is utilized for storing the elements in an unordered manner. However, TreeSet makes use of the red-black tree to store the elements in a sorted manner.
+
+Complexity/ Performance: 
+*	For adding, retrieving, and deleting elements, the time amortized complexity is O(1) for a HashSet. The time complexity for performing the same operations is a bit higher for TreeSet and is equal to O(log n). Overall, the performance of HashSet is faster in comparison to TreeSet.
+
+Methods: 
+*	hashCode() and equals() are the methods utilized by HashSet for making comparisons between the objects. Conversely, compareTo() and compare() methods are utilized by TreeSet to facilitate object comparisons.
+
+Objects type: 
+*	Heterogeneous and null objects can be stored with the help of HashSet. In the case of a TreeSet, runtime exception occurs while inserting heterogeneous objects or null objects.
+
+
+-----------------------------------------------------------------------
+
+
+What is the importance of reflection in Java?
+
+*	The term reflection is used for describing the inspection capability of a code on other code either of itself or of its system and modify it during runtime.
+
+Using reflection has its own cons:
+
+*	Speed — Method invocations due to reflection are about three times slower than the direct method calls.
+*	Type safety — When a method is invoked via its reference wrongly using reflection, invocation fails at runtime as it is not detected at compile/load time.
+*	Traceability — Whenever a reflective method fails, it is very difficult to find the root cause of this failure due to a huge stack trace. One has to deep dive into the invoke() and proxy() method logs to identify the root cause.
+
+*	Hence, it is advisable to follow solutions that don't involve reflection and use this method as a last resort.
+
+
+-----------------------------------------------------------------------
+
+What are the different ways of threads usage?
+
+*	Extending the Thread class
+*	Implementing the Runnable interface
+
+-----------------------------------------------------------------------
+
+What is the difference between the ‘throw’ and ‘throws’ keyword in java?
+
+*	The ‘throw’ keyword is used to manually throw the exception to the calling method.
+
+*	And the ‘throws’ keyword is used in the function definition to inform the calling method that this method throws the exception. So if you are calling, then you have to handle the exception.
+
+
+-----------------------------------------------------------------------
+
+Describe the newly added features in Java 8?
+
+Lambda expression	
+*	The lambda function are anonymous fuctions, thus, functions that not need a class.
+
+Functional Interfaces	
+*	Single abstract method interface.
+
+Method References	
+*	Uses function as a parameter to invoke a method.
+
+Default method	
+*	It provides an implementation of methods within interfaces enabling 'Interface evolution' facilities.
+
+Stream API	
+*	Abstract layer that provides pipeline processing of the data.
+
+Date Time API	
+*	New improved joda-time inspired APIs to overcome the drawbacks in previous versions
+
+Optional	
+*	Wrapper class to check the null values and helps in further processing based on the value.
+
+-----------------------------------------------------------------------
+
+What is the default method, and why is it required?
+
+*	In case a new abstract method is added to the interface, all classes implementing the interface will break and will have to implement the new method. With default methods, there will not be any impact on the interface implementing classes. 
+
+
+-----------------------------------------------------------------------
+
+What are static methods in Interfaces?
+
+Static methods, which contains method implementation is owned by the interface and is invoked using the name of the interface, it is suitable for defining the utility methods and cannot be overridden.
+
+-----------------------------------------------------------------------
+
+What are the features of a lambda expression?
+Below are the two significant features of the methods that are defined as the lambda expressions: 
+
+Lambda expressions can be passed as a parameter to another method. 
+Lambda expressions can be standalone without belonging to any class.
+
+
+-----------------------------------------------------------------------
+
+what is Method Reference?
+
+Method reference is a compact way of referring to a method of functional interface.
+:: (double colon) is used for describing the method reference. 
+
+
+-----------------------------------------------------------------------
+
+What is an Optional class?
+
+Optional is a container type which may or may not contain value.
+which returns true if the value is present or else false and the method get(), which will return the value if it is present.
+which helps in avoiding null checks,
+
+
+-----------------------------------------------------------------------
+
+What are Java 8 streams?
+A stream is an abstraction to express data processing queries in a declarative way. 
+
+
+-----------------------------------------------------------------------
+
+What are the most commonly used Intermediate operations?
+
+Filter(Predicate<T>) - Allows selective processing of Stream elements. It returns elements that are satisfying the supplied condition by the predicate.
+
+map(Funtion<T, R>) - Returns a new Stream, transforming each of the elements by applying the supplied mapper function.= sorted() - Sorts the input elements and then passes them to the next stage.
+
+distinct() - Only pass on elements to the next stage, not passed yet.
+
+limit(long maxsize) - Limit the stream size to maxsize.
+
+skip(long start) - Skip the initial elements till the start.
+
+peek(Consumer) - Apply a consumer without modification to the stream.
+
+flatMap(mapper) - Transform each element to a stream of its constituent elements and flatten all the streams into a single stream.
+
+
+-----------------------------------------------------------------------
+
+The difference between “==” and .equals() ?
+
+“==” checks if both objects point to the same memory location whereas “equals()“ evaluates to the comparison of values in the objects.
+
+-----------------------------------------------------------------------
+
+What are immutable and mutable? Why do we prefer immutable objects?
+
+Mutable objects can be changed to any value or state without adding a new object.
+
+In the case of immutable objects, whenever we change the state of the object, a new object will be created.
+
+Prefer immutable because Immutable classes are thread-safe.
+
+
+-----------------------------------------------------------------------
+
+What is the final keyword and where it is used?
+
+There are final classes, final methods, and final fields.
+
+No class can inherit from the final class.
+
+The final method cannot be overridden.
+
+The final field’s value cannot be changed once its value is given.
+
+
+-----------------------------------------------------------------------
+
+What are the access modifiers?
+
+Private: Only accessible from the same class.
+
+Default: Only accessible from the same package.
+
+Protected: Only accessible from the same package, also from classes that inherit.
+
+Public: Can be accessed from everywhere.
+
+
+-----------------------------------------------------------------------
+
+What are the JPA fetch strategies (LAZY, EAGER)?
+
+FetchType.EAGER: The persistence provider must load the related annotated field or property. This is the default behavior for @Basic, @ManyToOne, and @OneToOne annotated fields.
+
+FetchType.LAZY: The persistence provider should load data when it’s first accessed, but can be loaded eagerly.
+
+
+-----------------------------------------------------------------------
+
+What are the properties of transactions (ACID )?
+
+Atomicity: Entire transaction takes place at once or doesn’t happen at all (Abort/commit).
+
+Consistency: Integrity constraints must be maintained so that the database is consistent before and after the transaction.
+
+Isolation: Transactions occur independently without interference.
+
+Durability: Changes persist even if a system failure occurs.
+
+-----------------------------------------------------------------------
+
+The advantages of the Spring framework?
+
+Lightweight(uses pojos), Flexible(there are libaries), Powerful abstraction(JPA etc.), Declarative support(e.g transactions), Loose Coupling(dependency injection).
+
+-----------------------------------------------------------------------
+
+An interface has 2 implementations. How does the Spring decide which to implement?
+
+1. way: Using @Qualifier. Shows which one to inject.
+
+2. way: Using @Primary. Annotates the primary implementation.
+
+3. way: Making variables name with the implementations name.
+
+Importance order @Qualifier> @Primary > Naming .
+
+-----------------------------------------------------------------------
+
+What is the Application context?
+
+It is Spring’s IoC container and is responsible for instantiating, configuring(configuration metadata), and assembling the beans.
+
+-----------------------------------------------------------------------
+
+What are the Spring bean scopes?
+
+Bean scopes define the life cycle and visibility of that bean. There is 6 type of scopes:
+
+singleton
+prototype
+request
+session
+application
+websocket
+
+-----------------------------------------------------------------------
+
+What is the spring in annotation for transaction management?
+
+@Transactional: Default is “required”. There are7 types of transactions.
+
+
+-----------------------------------------------------------------------
+
+What are the transaction propagations?
+
+REQUIRED: If there is an active transaction, it is connected to it. Otherwise, it will open new.
+
+SUPPORTS: Checks if there is an active transaction. If there is, it will continue, otherwise, it will continue as a non-transaction.
+
+MANDATORY: Checks if there is an active transaction. If there is, it continues, otherwise, it gives an error.
+
+REQUIRES_NEW: Checks if there is an active transaction. If it exists, it suspends it and creates a new transaction.
+
+NOT_SUPPORTED: Checks if there is an active transaction. If it does, it suspends it and executes non-transactional.
+
+NEVER: Spring throws an error if there is an active transaction.
+
+NESTED: Initiates a nested transaction that belongs to the current transaction. This puts savepoints between nested calls. That is, the inner transactions can be rolled back independently of the outer ones. JPA dialect, Hibernate does not support this. (NestedTransactionNotSupportedException: JpaDialect does not support savepoints — check your JPA provider’s capabilities)
+
+-----------------------------------------------------------------------
+
+Difference between Equals and hashcode?
+
+Equals are used to compare two objects while the hashCode is used in hashing to decide which group an object should be categorized into.
+
+Hashcode() returns the hashcode value of an object on calling. A 4-byte integer is used to access quickly the objects or attributes.
+
+-----------------------------------------------------------------------
+
+What are the basic concepts of object-oriented programming?
+
+Objects are tangible or intangible entities that have their own characteristics and exhibit various attitudes by being in a certain situation depending on their characteristics.
+Class is a set of objects of the same type.
+Methods are the concept that determines what an object can do.
+Inheritances are the practice of a class taking certain characteristics and attitudes from a higher class and applying different features and attitudes.
+Abstraction means that the properties of the object that are required for the application are coded, while the other properties are not coded.
+Polymorphism allows objects to be represented as different types besides their own type.
+Encapsulation means hiding information about the work and state of the object and its functional complexity.
+
+-----------------------------------------------------------------------
+
+What is Authentication?
+
+It is to check the user’s identity. It is used to log into the system.
+
+What is Authorization?
+
+To verify the user’s access to resources. It is used to operate the system.
+
+-----------------------------------------------------------------------
+
+What is a Java ClassLoader?
+
+Class loaders are responsible for loading Java classes dynamically to the JVM (Java Virtual Machine) during runtime.
+
+
+-----------------------------------------------------------------------
+
+ Explain the main difference between fail-fast and fail-safe iterators?
+
+A fail-safe iterator doesn’t throw any Exception, contrary to a fail-fast Iterator. This is because they work on a clone of Collection instead of the original collection and that’s why they are called the fail-safe iterator.
+
+
+-----------------------------------------------------------------------
+
+ What is the static keyword?
+
+The static class is the class inside a class. Static method and static fields are stored in memory instead of the heap and they belong to the class they are in. They are created at the compile time. They are not accessed by objects but instead directly. Static structures only access other static structures. Static methods are generally preferred for utility classes (e.g Math class).
+
+
+
+-----------------------------------------------------------------------
+
+String Pool in Java
+
+	As the name suggests, String Pool in java is a pool of Strings stored in Java Heap Memory.
+	String Pool is possible only because String is immutable in Java.
+	String pool helps in saving a lot of space for Java Runtime although it takes more time to create the String.
+	However using new operator, we force String class to create a new String object in heap space. String str = new String("");
+
+-----------------------------------------------------------------------
+
+Overriding in Java
+
+In any object-oriented programming language, Overriding is a feature that allows a subclass or child class to provide a specific implementation of a method that is already provided by one of its super-classes or parent classes. 
+
+Static methods can not be overridden
+Final methods can not be overridden 
+
+
+-----------------------------------------------------------------------
+
+Difference Between Method Overloading and Method Overriding in Java
+
+Method Overloading
+
+	1.-	Method overloading is a compile-time polymorphism.
+	2.-	It helps to increase the readability of the program.	
+	3.-	It occurs within the class.	
+	4.-	In method overloading, the return type can or can not be the same, but we just have to change the parameter.	
+
+Method Overriding
+
+	1.-	Method overriding is a run-time polymorphism.
+	2.-	It is used to grant the specific implementation of the method which is already provided by its parent class or superclass.
+	3.-	It is performed in two classes with inheritance relationships.
+	4.-	In method overriding, the return type must be the same or co-variant.
+
+-----------------------------------------------------------------------
+Exceptions
+
+Errors represent irrecoverable conditions such as Java virtual machine (JVM) running out of memory, memory leaks, stack overflow errors, library incompatibility, infinite recursion, etc. 
+
+Java Exception Handling is a mechanism to handle runtime errors such as ClassNotFoundException, IOException, SQLException, RemoteException, etc.
+
+checked exceptions
+--> checked exceptions represent errors outside the control of the program.
+Java verifies checked exceptions at compile-time.
+we should use the throws keyword to declare a checked exception
+We can also use a try-catch block to handle a checked exception
+Some common checked exceptions in Java are IOException, SQLException and ParseException.
+The Exception class is the superclass of checked exceptions, so we can create a custom checked exception by extending Exception
+
+Unchecked Exceptions
+
+If a program throws an unchecked exception, it reflects some error inside the program logic.
+Java verify unchecked exceptions at run-time.
+Some common unchecked exceptions in Java are NullPointerException, ArrayIndexOutOfBoundsException and IllegalArgumentException.
+The RuntimeException class is the superclass of all unchecked exceptions, so we can create a custom unchecked exception by extending RuntimeException:
+
+
+-----------------------------------------------------------------------
+
+Life Cycle of a Thread
+
+	NEW – a newly created thread that has not yet started the execution
+
+	RUNNABLE – either running or ready for execution but it's waiting for resource allocation
+
+	BLOCKED – waiting to acquire a monitor lock to enter or re-enter a synchronized block/method
+
+	WAITING – waiting for some other thread to perform a particular action without any time limit
+
+	TIMED_WAITING – waiting for some other thread to perform a specific action for a specified period
+
+	TERMINATED – has completed its execution
+
+-----------------------------------------------------------------------
+
+The Synchronized 
+
+We can use the synchronized keyword on different levels:
+
+Instance methods
+Static methods
+Code blocks
+
+When we use a synchronized block, Java internally uses a monitor, also known as a monitor lock or intrinsic lock, to provide synchronization. These monitors are bound to an object; therefore, all synchronized blocks of the same object can have only one thread executing them at the same time.
+
+-----------------------------------------------------------------------
+
+ General Differences Between Wait and Sleep
+
+Simply put, wait() is an instance method that's used for thread synchronization.
+
+It can be called on any object, as it's defined right on java.lang.Object, but it can only be called from a synchronized block. It releases the lock on the object so that another thread can jump in and acquire a lock.
+
+On the other hand, Thread.sleep() is a static method that can be called from any context. Thread.sleep() pauses the current thread and does not release any locks.
+-----------------------------------------------------------------------
+
+Wrapper classes
+
+Java defines a wrapper class for each of its primitive data types. The wrapper classes
+are used to wrap primitives in an object
+
+Method equals() always compares the primitive
+value stored by a wrapper instance, and == compares object references.
+
+-----------------------------------------------------------------------
+
+HashMap
+
+Key-value pairs are stored in what is known as buckets which together make up what is called a table, which is actually an internal array.
+
+Once we know the key under which an object is stored or is to be stored, storage and retrieval operations occur in constant time, O(1) in a well-dimensioned hash map.
+
+
+When the number of hash map entries exceeds the product of LF and capacity, then rehashing occurs i.e. another internal array is created with twice the size of the initial one and all entries are moved over to new bucket locations in the new array.
+
+A collision, or more specifically, a hash code collision in a HashMap, is a situation where two or more key objects produce the same final hash value and hence point to the same bucket location or array index.
+
+-----------------------------------------------------------------------
+
+What is Stream API?
+
+Stream Api introduced in java 8 and it is used to process collections of objects with funtional style of coding using lambda expression.
+
+-----------------------------------------------------------------------
+
+Spell few stream method you use?
+
+	filter
+	forEach
+	sorted
+	map
+	flatMap
+	reduce
+	grouping by
+	count
+	collect
+
+-----------------------------------------------------------------------
+
+When to use map and flapMap?
+
+	map	-->	The map operation takes a Function, which is called for each value in the input stream and produces one result value, which is sent to the output stream.
+
+	flatMap  -->			It convert List<List<String>> in List<String>
+
+
+-----------------------------------------------------------------------
+
+Wap using stream to find frequency of each character in a given String?
+
+String input = "Basant";
+Map<String, Long> countMap = Arrays.stream(input.split(""))
+													.collect(
+															groupingBy(
+																	Function.identity(), counting()
+															)
+													);
+System.out.println(countMap); 
+
+
+
+-----------------------------------------------------------------------
+
+Actuator to monitor Spring application
+
+splunk check logs
+
+vertical scaling is memory ram
+horizontal scaling is about instances
+
+Service discovery(eureka)
+
+histryx fault tolerance
+
+loose couple
+
+Queue
+
+
+-----------------------------------------------------------------------
+
+What Is an Exception?
+
+	An exception is an abnormal event that occurs during the execution of a program and disrupts the normal flow of the program’s instructions.
+
+What Is the Purpose of the Throw and Throws Keywords?
+
+	The throws keyword is used to specify that a method may raise an exception during its execution. It enforces explicit exception handling when calling a method:
+
+	public void simpleMethod() throws Exception {
+	    // ...
+	}
+
+	The throw keyword allows us to throw an exception object to interrupt the normal flow of the program. This is most commonly used when a program fails to satisfy a given condition:
+
+	if (task.isTooComplicated()) {
+    throw new TooComplicatedException("The task is too complicated");
+	}
+
+How Can You Handle an Exception?
+
+	By using a try-catch-finally statement:
+
+What Is the Difference Between an Exception and Error?
+
+	An exception is an event that represents a condition from which is possible to recover, whereas error represents an external situation usually impossible to recover from.
+
+What Is Exception Chaining?
+
+	Occurs when an exception is thrown in response to another exception. This allows us to discover the complete history of our raised problem:
+
+	try {
+	    task.readConfigFile();
+	} catch (FileNotFoundException ex) {
+	    throw new TaskException("Could not perform task", ex);
+	}
+
+What Is a Stacktrace and How Does It Relate to an Exception?
+
+	A stack trace provides the names of the classes and methods that were called, from the start of the application to the point an exception occurred.
+
+
+Handle exception Java Spring 
+
+	The first solution works at the @Controller level. We will define a method to handle exceptions and annotate that with @ExceptionHandler:
+
+	public class FooController{
+    
+    //...
+    @ExceptionHandler({ CustomException1.class, CustomException2.class })
+    public void handleException() {
+        //
+    }
+}
+
+------
+
+Its main responsibility is to use the @ResponseStatus annotation available on custom exceptions and to map these exceptions to HTTP status codes.
+
+Such a custom exception may look like:
+
+@ResponseStatus(value = HttpStatus.NOT_FOUND)
+public class MyResourceNotFoundException extends RuntimeException {
+    public MyResourceNotFoundException() {
+        super();
+    }
+    public MyResourceNotFoundException(String message, Throwable cause) {
+        super(message, cause);
+    }
+    public MyResourceNotFoundException(String message) {
+        super(message);
+    }
+    public MyResourceNotFoundException(Throwable cause) {
+        super(cause);
+    }
+}
+
+-----
+
+ControllAdvice 
+This enables a mechanism that breaks away from the older MVC model and makes use of ResponseEntity along with the type safety and flexibility of @ExceptionHandler:
+
+@ControllerAdvice
+public class RestResponseEntityExceptionHandler 
+  extends ResponseEntityExceptionHandler {
+
+    @ExceptionHandler(value 
+      = { IllegalArgumentException.class, IllegalStateException.class })
+    protected ResponseEntity<Object> handleConflict(
+      RuntimeException ex, WebRequest request) {
+        String bodyOfResponse = "This should be application specific";
+        return handleExceptionInternal(ex, bodyOfResponse, 
+          new HttpHeaders(), HttpStatus.CONFLICT, request);
+    }
+}
+
+The@ControllerAdvice annotation allows us to consolidate our multiple, scattered @ExceptionHandlers from before into a single, global error handling component.
+
+--------
+
+Spring 5 introduced the ResponseStatusException class.
+
+We can create an instance of it providing an HttpStatus and optionally a reason and a cause:
+
+@GetMapping(value = "/{id}")
+public Foo findById(@PathVariable("id") Long id, HttpServletResponse response) {
+    try {
+        Foo resourceById = RestPreconditions.checkFound(service.findOne(id));
+
+        eventPublisher.publishEvent(new SingleResourceRetrievedEvent(this, response));
+        return resourceById;
+     }
+    catch (MyResourceNotFoundException exc) {
+         throw new ResponseStatusException(
+           HttpStatus.NOT_FOUND, "Foo Not Found", exc);
+    }
+}
+
+
+
+---------------------------------------
+

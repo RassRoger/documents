@@ -1,0 +1,332 @@
+Angular Interview
+
+What is Angular??
+
+*	Angular is a framework to create Single page application (SPA) using HTML and typescript.
+
+-------------------------------------------------------------------------------------------------------------
+
+What are Angular templates??
+
+*	A template combine HTML with directives that allow Angular modify the HTML
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What is string interpolation?
+
+	Is represented in HTML with double curly braces {{}} and help us in replace a expression for a string in HTML
+
+	Ex.	{{3 + 3}} = 6 or {{name}} = rogelio
+
+-------------------------------------------------------------------------------------------------------------***
+
+What is the difference between an Annotation and a Decorator in Angular?
+
+	*	Annotations are only metadata set on the class that is used to reflect the metadata library.
+	*	A decorator is a function that adds metadata to a class, its members, or its method arguments.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What do you understand by controllers in Angular?
+
+	Controllers are JavaScript functions which provide data and logic to HTML UI.
+
+-------------------------------------------------------------------------------------------------------------
+
+What are directives in Angular?
+
+	*	It is a feature of Angular that allow to write new HTML sintax, Exits 3 types of Directives
+
+	1.-	Attribute directive (ngClass, ngStyle)
+	2.- Structural directive (ngIf, ngFor, ngSwitch)
+	3.- Component directive (Are directives with a template)
+
+-------------------------------------------------------------------------------------------------------------
+
+What is data binding?
+
+	*	Allow to Angular the comunication between components and DOM, exists 4 types:
+
+		1.- Interpolation: 		{{}}
+		2.- Property: @Input() 	[]
+		3.- Event: @Output()	()
+		4.- Two-way:   			[()]
+
+
+-------------------------------------------------------------------------------------------------------------
+
+How does one share data between components in Angular?
+
+	*	Data Sharing Between Angular Components
+	*	Parent to Child: via Input
+	*	Child to Parent: via Output() and EventEmitter
+	*	Child to Parent: via ViewChild
+	*	Unrelated Components: via a Service
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the purpose of a filter (pipes) in Angular?
+
+*	Filters in Angular are used for formatting the value of an expression in order to display it to the user.
+*	You can create your own custom filters.
+*	Filters are added to the expressions by using the pipe character |
+
+-------------------------------------------------------------------------------------------------------------
+
+What are decorators in Angular?
+
+*	Decorator provides configuration metadata that determines how the component should be processed, instantiated and used at runtime
+
+	Exists 4 types:
+
+	1.-	Class		(@Component, @NgModule)
+	2.-	Property 	(@Input, @Output)
+	3.-	Method		(@HostListener)
+	3.-	Parameter	(@Injectable)
+
+-------------------------------------------------------------------------------------------------------------
+
+What is Eager and Lazy Loading?
+
+*	 Eager loading is highly used in small size applications. In eager loading, all the feature modules will be loaded before the application starts.
+
+*	 Lazy loading generally is useful when the application is growing in size. In lazy loading, feature modules will be loaded on demand and hence application start will be faster.
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain Components, Modules and Services in Angular
+
+*	Components: Defined the views. Are represented by decorator @Component, Each component includes logic and data and are associate to HTML Template
+
+*	Modules: Every angular app contains at least one module, and are containers that holds a collection of connected components.
+
+*	Services: Are singleton objects that are instantiated only once during an application’s lifetime. 
+
+-------------------------------------------------------------------------------------------------------------
+
+What are Template-Driven and Reactive Forms?
+
+*	Template-driven forms make use of the "FormsModule", while reactive forms are based on "ReactiveFormsModule".
+*	Template-driven forms are asynchronous in nature, whereas Reactive forms are mostly synchronous.
+*	In a template-driven approach, most of the logic is driven from the template, whereas in reactive-driven approach, the logic resides mainly in the component or typescript code.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the difference between a service() and a factory()?
+
+*	Service() in Angular is a function that is used for the business layer of the application.
+*	Factory() is a function which works similar to the service() but is much more powerful and flexible. factory() are design patterns which help in creating Objects.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is AOT?
+
+AOT stands for Angular Ahead-of-Time compiler. It is used for pre-compiling the application components and along with their templates during the build process.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What are the Angular Modules?
+
+All the Angular apps are modular and follow a modularity system known as NgModules.
+These modules generally contain components, service providers, and other code files whose scope is defined by the containing NgModule.
+
+
+-------------------------------------------------------------------------------------------------------------***
+
+On which types of the component can we create a custom directive?
+
+Angular provides support to create custom directives for the following:
+
+	Element directives − Directive activates when a matching element is encountered.
+	Attribute − Directive activates when a matching attribute is encountered.
+	CSS − Directive activates when a matching CSS style is encountered.
+	Comment − Directive activates when a matching comment is encountered
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What are the different types of filters in Angular?
+
+Below are the various filters supported by Angular:
+
+	currency: Format a number to a currency format.
+	date: Format a date to a specified format.
+	filter: Select a subset of items from an array.
+	json: Format an object to a JSON string.
+	limit: To Limits an array/string, into a specified number of elements/characters.
+	lowercase: Format a string to lower case.
+	number: Format a number to a string.
+	orderBy: Orders an array by an expression.
+	uppercase: Format a string to upper case.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is Dependency Injection in Angular?
+
+
+	(DI) is a software design pattern where the objects are passed as dependencies rather than hard-coding them within the component.
+	The ‘config’ operation makes use of DI that must be configured beforehand while the module gets loaded to retrieve the elements of the application. 
+
+-------------------------------------------------------------------------------------------------------------
+
+What is Transpiling in Angular?
+
+	Transpiling in Angular refers to the process of conversion of the source code from one programming language to another. In Angular, generally, this conversion is done from TypeScript to JavaScript.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+How to create a service in Angular?
+
+	They are basically three ways in which a service can be created in Angular:
+
+	Factory
+	Service
+	Provider
+
+-------------------------------------------------------------------------------------------------------------
+
+What is bootstrapping in Angular?
+
+	Bootstrapping in Angular is nothing but initializing, or starting the Angular app. Angular supports automatic and manual bootstrapping.
+
+	Automatic Bootstrapping: this is done by adding the ng-app directive to the root of the application, typically on the tag or tag if you want angular to bootstrap your application automatically. When Angular finds ng-app directive, it loads the module associated with it and then compiles the DOM.
+
+	Manual Bootstrapping: Manual bootstrapping provides you more control on how and when to initialize your Angular application. It is useful where you want to perform any other operation before Angular wakes up and compile the page.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is subscribing?
+
+	The Observable type is a utility that asynchronously or synchronously streams data to a variety of components or services that have subscribed to the observable.
+
+	Subscribe takes 3 methods as parameters each are functions:
+
+		next: For each item being emitted by the observable perform this function
+		error: If somewhere in the stream an error is found, do this method
+		complete: Once all items are complete from the stream, do this method
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain ng-app directive in Angular.
+
+	ng-app directive is used to define Angular applications which let us use the auto-bootstrap in an Angular application. It represents the root element of an Angular application and is generally declared near <html> or <body> tag. 
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the purpose of FormBuilder?
+
+	The FormBuilder is a syntactic sugar that speeds up the creation of FormControl, FormGroup, and FormArray objects. It cuts down on the amount of boilerplate code required to create complex forms.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the purpose of an async pipe?
+
+The async pipe subscribes to an Observable or Promise and returns the latest value it has emitted. When a new value is emitted, the async pipe marks the component to be checked for changes. When the component gets destroyed, the async pipe unsubscribes automatically to avoid potential memory leaks.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What is ngOnInit? How is it defined?
+
+	ngOnInit is a life cycle hook used by Angular to signify that the component has finished being created.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What are Angular building blocks?
+
+	The main building blocks for Angular are modules, components, templates, metadata, data binding, directives, services, and dependency injection. 
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Difference between Observables and Promises
+
+Observables
+
+1.-	Emit multiple values over a period of time.
+
+2.-	Are lazy: they’re not executed until we subscribe to them using the subscribe() method.
+
+3.-	Have subscriptions that are cancellable using the unsubscribe() method, which stops the listener from receiving further values.
+
+4.-	Provide the map for forEach, filter, reduce, retry, and retryWhen operators.
+
+Promises
+
+1.-	Emit a single value at a time.
+
+2.-	Are not lazy: execute immediately after creation.
+
+3.-	Are not cancellable.
+
+4.-	Don’t provide any operations.
+
+------------------------------------------------------------------------------------------------------------- **
+
+
+What is view encapsulation in Angular?
+
+	View encapsulation defines whether the template and styles defined within the component can affect the whole application or vice versa. Angular provides three encapsulation strategies:
+
+		*	Emulated - styles from the main HTML propagate to the component.
+		*	Native - styles from the main HTML do not propagate to the component. 
+		*	None - styles from the component propagate back to the main HTML and therefore are visible to all components on the page.
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain the lifecycle hooks in Angular
+
+	*	ngOnChanges() - Responds when Angular sets/resets data-bound input properties.
+	*	ngOnInit() - Initialize the directive/component after Angular first displays the data-bound properties and sets 	*	the directive/component's input properties/	*	
+	*	ngDoCheck() - Detect and act upon changes t	*	hat Angular can't or won't detect on its own.	*	
+	*	ngAfterContentInit() - Responds after Angul	*	ar projects external content into the component's view.	*	
+	*	ngAfterContentChecked() - Respond after Angular checks the content projected into the component.	*	
+	*	ngAfterViewInit() - Respond after Angular initializes the component's views and child views.
+	*	ngAfterViewChecked() - Respond after Angular checks the component's views and child views.
+	*	ngOnDestroy - Cleanup just before Angular destroys the directive/component.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the difference between AOT and JIT? 
+
+	Ahead of Time (AOT) compilation converts your code during the build time before the browser downloads and runs that code. This ensures faster rendering to the browser. To specify AOT compilation, include the --aot option with the ng build or ng serve command. 
+
+	The Just-in-Time (JIT) compilation process is a way of compiling computer code to machine code during execution or run time. It is also known as dynamic compilation. JIT compilation is the default when you run the ng build or ng serve CLI commands. 
+
+
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Multiple HTTP Requests in Angular
+
+	Sequentially
+
+		*	A good example for sequentially executing HTTP requests are dependent queries
+
+			concatMap
+
+	Parallel
+
+		*	For making our requests parallel we're going to use forkJoin
+
+ 
+ *	mergeMap also known as flatMap to map/iterate over the Observable values
+
+
+
+
+
+
+
+
+
+

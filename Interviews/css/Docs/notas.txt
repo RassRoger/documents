@@ -1,0 +1,152 @@
+BoxModel
+
+Every box is composed of four parts (or areas), defined by their respective edges: the content, padding, border, and margin.
+
+  Content area
+
+    The content area, bounded by the content edge, contains the "real" content of the element, such as text, an image, or a video player. Its dimensions are the content width (or content-box width) and the content height (or content-box height). 
+
+  Padding area
+
+    The padding area, bounded by the padding edge, extends the content area to include the element's padding. Its dimensions are the padding-box width and the padding-box height.
+
+      /* Apply to all four sides */
+      padding: 1em;
+
+      /* top and bottom | left and right */
+      padding: 5% 10%;
+
+      /* top | left and right | bottom */
+      padding: 1em 2em 2em;
+
+      /* top | right | bottom | left */
+      padding: 5px 1em 0 2em;
+
+  Border area
+
+    The border area, bounded by the border edge, extends the padding area to include the element's borders. Its dimensions are the border-box width and the border-box height.
+
+  Margin area
+
+    The margin area, bounded by the margin edge, extends the border area to include an empty area used to separate the element from its neighbors. Its dimensions are the margin-box width and the margin-box height.
+
+    The size of the margin area is determined by the margin-top, margin-right, margin-bottom, margin-left, and shorthand margin properties. 
+
+    margin: top right bottom left 
+
+    /* Apply to all four sides */
+    margin: 1em;
+
+    /* top and bottom | left and right */
+    margin: 5% auto;
+
+    /* top | left and right | bottom */
+    margin: 1em auto 2em;
+
+    /* top | right | bottom | left */
+    margin: 2px 1em 0 auto;
+
+
+-----------------------------------------------------------------------
+
+Cascada
+
+El codigo de abajo siempre modificara o sobreescibira el codigo de arriba siempre y cuando sea el mismo selector o propiedad
+
+
+Especificidad
+
+La especificidad determina que elemento se va a modificar
+
+1000    -   inline css                          -->   los elementos que estan escritos con la propiedad style (mala practica)
+100     -   elementos con ID                    -->   id="ID"
+10      -   selectores de clases y atributo     -->   .clase
+1       -   selectores de elemento              -->   <h1>
+
+!important : rompe la especificidad
+
+Herencia
+
+se utiliza por propiedad con la palabra reservada inherit
+
+border: inherit
+   @
+
+unsplash
+
+
+Centrar elemento
+
+display: block
+width: N...px
+margin: 0 auto
+
+01118907797
+
+
+colapso de margenes
+  Con la propiedad border lo podemos evitar
+
+
+
+
+-----------------------------------------------------------------------
+
+Sombras
+
+box-shadow: h-offset v-offset blur spread color;
+
+
+box-sizing: border-box
+
+
+-----------------------------------------------------------------------
+
+Unidades  
+
+Rem
+Unidad relativa Rem, depende del root del documento del html
+
+Em
+Es relativo al valor padre del elemento, el em se va acumulando en cascada
+
+
+-----------------------------------------------------------------------
+
+Pseudoclases
+
+  Una pseudoclase CSS es una palabra clave que se añade a los selectores y que especifica un estado especial del elemento seleccionado. 
+
+  Sintaxys
+
+    selector:pseudoclase { propiedad: valor; }
+
+
+-----------------------------------------------------------------------
+
+PseudoElementos
+
+Los pseudo-elementos se añaden a los selectores, pero en cambio, no describen un estado especial sino que, permiten añadir estilos a una parte concreta del documento.
+
+  selector::pseudo-elemento { propiedad: valor; }
+
+
+-----------------------------------------------------------------------
+
+Flexbox
+
+main-axis --> va de derecha a izquierda
+
+
+display: flex
+flex-direction: row
+flex-wrap: nowrap
+flex-flow: direction wrap
+justify-content:
+aling-items:
+aling-content:
+
+flex-grow
+
+
+101349171709830039

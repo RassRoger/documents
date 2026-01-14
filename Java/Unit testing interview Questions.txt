@@ -1,0 +1,104 @@
+Unit testing interview Questions
+
+What is unit testing?
+
+	Is a method where units or components are tested in insolation to ensure their correct functionality.
+
+
+What are the benefits of unit testing in Java?
+
+	Early bug detection
+	Code maintainability
+	Code quality improvment
+	Refactoring confidence
+	Collaborating
+
+What frameworks are commonly used for unit testing in Java?
+
+	JUnit: JUnit is a widely used framework for writing and running unit tests. It provides annotations, assertions, and test runners to facilitate test creation and execution.
+
+	Mockito: Mockito is a mocking framework used for creating mock objects in unit tests. It helps isolate the unit under test from its dependencies.
+
+What are test doubles in unit testing?
+
+	Test doubles are objects or components used in place of real dependencies in unit tests. They simulate the behavior of the real objects to isolate the unit under test. Common types of test doubles include stubs (providing predefined responses), mocks (verifying interactions), and fakes (providing simplified implementations).
+
+What is the purpose of assertions in unit testing?
+
+	Assertions are used in unit testing to verify that certain conditions are true. They help validate the expected behavior of the unit under test. If an assertion fails, it indicates a potential bug or unexpected behavior in the code.
+
+
+How do you handle exceptions in unit tests?
+
+	In unit testing, you can use the @Test annotation along with the expected attribute to specify the expected exception. For example:
+		
+		@Test(expected = IllegalArgumentException.class)
+
+	Alternatively, you can use the assertThrows method from JUnit to assert that a specific exception is thrown:
+
+		assertThrows(IllegalArgumentException.class, () -> {});
+
+ What is mocking in unit testing?
+
+ 	Mocking is the process of creating simulated objects (mock objects) that mimic the behavior of real objects or dependencies. Mock objects are used to isolate the unit under test from its dependencies, allowing you to test the unit in isolation. Mocking frameworks such as Mockito provide the ability to create and configure mock objects.
+
+
+ What is code coverage in unit testing?
+
+
+ 	Code coverage is a metric used to measure the extent to which your code is exercised by your tests. It indicates the percentage of code statements or branches that are executed during the test suite. Code coverage tools can provide insights into areas of your code that are not adequately covered by tests, helping you identify potential gaps in your testing.
+
+
+What is a test fixture in unit testing?
+
+	A test fixture refers to the preparation and configuration of the environment needed to run a unit test. It includes the setup of any required objects, initialization of test data, and any other necessary setup steps. Test fixtures ensure that tests are conducted in a consistent and controlled environment.
+
+
+What is the purpose of setup and teardown methods in unit testing?
+
+	 Setup and teardown methods are used to prepare the test environment before executing each test method. The setup method initializes any necessary objects or resources, and the teardown method performs cleanup operations after the test has completed. This ensures that each test method is executed in isolation and avoids interference between tests.
+
+What is parameterized testing in JUnit?
+
+	Parameterized testing allows you to run the same test method with different sets of test data. It is useful when you want to test a method with multiple inputs and expected outputs. JUnit provides the @ParameterizedTest annotation to indicate a parameterized test and allows you to specify the test data using the @ValueSource, @CsvSource, or other similar annotations.
+
+How do you test private methods in Java?
+
+	Generally, it is recommended to focus on testing public methods, as they are the entry points to your code. Private methods are typically indirectly tested through the public methods that use them. However, if necessary, you can use libraries such as PowerMock or reflection to test private methods directly. Keep in mind that testing private methods may indicate design issues, so it’s important to evaluate the need for testing them.
+
+
+What is a test double in Mockito?
+
+	In Mockito, a test double refers to a mock object that replaces a real dependency in a unit test. Mockito allows you to create mock objects that simulate the behavior of real objects. These mock objects can be programmed to return specific values, simulate exceptions, or verify interactions with the unit under test.
+
+What is test-driven development (TDD)?
+
+	Test-driven development is a software development approach that emphasizes writing tests before writing the actual production code.
+
+
+What is the difference between a unit test and an integration test?
+
+	A unit test focuses on testing individual units or components of a system in isolation, typically a single class or method. It verifies the correctness of the unit’s behavior independently. On the other hand, an integration test involves testing the interaction and integration between multiple components or modules to ensure they work correctly together. Integration tests may span across multiple classes, modules, or even external dependencies.
+
+
+What is the difference between Mock and Stub?
+
+	A Mock is generally a dummy object where certain features are set into it initially. Its behavior mainly depends on these features, which are then tested.
+
+	A Stub is an object that helps in running the test. It functions in a fixed manner under certain conditions. This hard-coded behavior helps the stub to run the test
+
+
+-----------------------------------------------
+
+Dummy, objetos que solo se utilizan para cumplir una lista de parámetros, pero que no se usan.
+Fake, objetos cuyas implementaciones no son adecuadas para el entorno de producción.
+Stub, fakes que dan respuestas pre-fijadas solo útiles en el contexto de un test.
+Mocks, similares a los stubs, pero con la capacidad de ser examinados al final del test para comprobar si las interacciones con el sujeto de prueba han sido las correctas.
+Spies, mocks que se crean a partir de una clase real, y utiliza los métodos reales de esta con la excepción de aquellos “mockeados”.
+
+
+Mock: Es un objecto simulado que imita el comportamiento de un objeto real para realizar pruebas de software.
+
+Stub: Proporciona respuestas predefinidas a las llamadas realizadas en una prueba, por lo general no responden a nada fuera de lo programado en la prueba
+
+Spy: Representa un objeto real que representa toda la logica del mismo, se comporta como cualquier otra instacia pero tambien puedes stubear el metodo. SOn conocidos como metodos parciales. Se comportan como un mock

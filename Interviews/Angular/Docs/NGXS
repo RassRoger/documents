@@ -1,0 +1,135 @@
+NGXS
+
+There are 4 major concepts to NGXS:
+
+	*	Store: Global state container, action dispatcher and selector
+
+	*	Actions: Class describing the action to take and its associated metadata
+
+	*	State: Class definition of the state
+
+	*	Selects: State slice selectors
+
+
+	Store
+
+		The store is a global state manager that dispatches actions your state containers listen to and provides a way to select data slices out from the global state.
+
+		Creating actions
+
+			export class AddAnimal {
+			  static readonly type = '[Zoo] Add Animal';
+			  constructor(public name: string) {}
+			}
+
+		Dispatching actions
+
+			*	To dispatch actions, you need to inject the Store service into your component/service and invoke the dispatch function with an action or an array of actions you wish to trigger.
+
+
+				import { Store } from '@ngxs/store';
+				import { AddAnimal } from './animal.actions';
+
+				@Component({ ... })
+				export class ZooComponent {
+				  constructor(private store: Store) {}
+
+				  addAnimal(name: string) {
+				    this.store.dispatch(new AddAnimal(name));
+				  }
+				}
+
+			*	You can also dispatch multiple actions at the same time by passing an array of actions like:
+
+				this.store.dispatch([new AddAnimal('Panda'), new AddAnimal('Zebra')]);
+
+
+			*	Let's say after the action executes you want to clear the form. Our dispatch function actually returns an Observable, so we can subscribe to it and reset the form after it was successful.
+
+				import { Store } from '@ngxs/store';
+				import { AddAnimal } from './animal.actions';
+
+				@Component({ ... })
+				export class ZooComponent {
+
+				  constructor(private store: Store) {}
+
+				  addAnimal(name: string) {
+				    this.store.dispatch(new AddAnimal(name)).subscribe(() => this.form.reset());
+				  }
+
+				}
+
+			*	If you need to get the state after this, simply use a @Select in the chain like:
+
+				import { Store, Select } from '@ngxs/store';
+				import { Observable } from 'rxjs';
+				import { withLatestFrom } from 'rxjs/operators';
+				import { AddAnimal } from './animal.actions';
+
+				@Component({ ... })
+				export class ZooComponent {
+
+					  @Select(state => state.animals) animals$: Observable<any>;
+
+					  constructor(private store: Store) {}
+
+					  addAnimal(name: string) {
+					    this.store
+					      .dispatch(new AddAnimal(name))
+					      .pipe(withLatestFrom(this.animals$))
+					      .subscribe(([_, animals]) => {
+					        // do something with animals
+					        this.form.reset();
+					      });
+					  	}
+
+					}
+
+
+	ACTIONS
+
+		*	Actions can either be thought of as a command which should trigger something to happen, or as the resulting event of something that has already happened.
+
+
+		Internal Actions
+
+			There are two actions that get triggered in the internals of the library:
+			
+				*	@@INIT - store being initialized, before all the ngxsOnInit Life-cycle events.
+
+				*	@@UPDATE_STATE - a new lazy-loaded state being added to the store.
+
+		Simple Action
+
+				*	Let's say we want to update the status of whether the animals have been fed in our Zoo. We would describe a class like:
+
+					export class FeedAnimals {
+					  static readonly type = '[Zoo] Feed Animals';
+					}
+
+		Actions with Metadata
+
+				*	Often you need an action to have some data associated with it. Here we have an action that should trigger feeding a zebra with hay.
+
+					export class FeedZebra {
+					  static readonly type = '[Zoo] Feed Zebra';
+					  constructor(public name: string, public hayAmount: number) {}
+					}
+
+		How should you name your actions?
+			
+			Commands
+
+				Commands are actions that tell your app to do something. They are usually triggered by user events such as clicking on a button, or selecting something.
+
+				Names should contain three parts:
+
+					*	A context as to where the command came from, [User API], [Product Page], [Dashboard Page].
+					*	A verb describing what we want to do with the entity.
+					*	The entity we are acting upon, User, Card, Project.
+					
+					Examples:
+					[User API] GetUser
+					[Product Page] AddItemToCart
+					[Dashboard Page] ArchiveProject

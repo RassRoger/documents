@@ -1,0 +1,72 @@
+Angular
+
+Building blocks
+
+	Components
+	Modules
+	Directives
+	Decorators
+	Pipes
+	Data Binding
+	Templates
+	Metadata
+	Services
+	Dependency Injection
+
+Data Binding
+
+It is the most powerful and important feature that allow you to define the comumunication between the component and DOM.
+There are four forms of dataBinding
+	*	String Interpolation {{}}
+	*	Property Binding []
+	*	Event Binding  ()
+	*	Two-way Data [()]
+
+
+bootstraping
+
+LyfeCycle
+
+1)Constructor: A default method which is called when the class is instantiated.
+
+2)ngOnChanges: Executes when a new component is created, when one of the bound properties with @Input changes, also it is the only hook that takes an argument when it is called which is called as SimpleChanges.
+
+3)ngOnInit: Called once the component is initialized. This doesn't allow the component to be visible over the DOM. This runs just after the constructor.
+
+4)ngDoCheck: Runs when change detection runs. It also runs if there is no change and even if it is just an event that occurred, just in case to make sure if there is something that has changed. (for eg: It will run after a button click event irrespective of that it is making ant change or not) 
+
+5)ngAfterContentInit: This is called after content(ng-content) has been projected into the view.
+
+6)ngAfterContentChecked: This is called after every projected content has been checked.
+
+7)ngAfterViewInit: Called after the components view (and child view) has been initialized.
+
+8)ngAfterViewChecked: Called every time the view (and child view) has been checked.
+
+9)ngOnDestroy: Called when we generally use an if condition and render the component accordingly. This is mainly called right before the object is destroyed by the angular.
+
+
+Annotations are metadata assign to the class
+
+Decorators are functions that assign metadata to the class
+
+There are 4 types of decorators
+
+class		--> components ngModule
+property	-->	Input Output
+method		-->	hostlistener
+parameter	--> injectble
+
+Directives allow new sintaxys in HTML
+
+There are 3 types of directives
+
+Component --> Are directives with a template.
+Attribute --> It alters the appearance and behavior of the DOM
+				NgModel
+				NgClass
+				NgStyle
+Structural -->	It alters the structure of the DOM adding, deleting and manipulating the elements are together
+				NgIf
+				NgFor
+

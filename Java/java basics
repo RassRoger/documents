@@ -1,0 +1,101 @@
+
+Variables
+blueprints      -->     modelos
+get rid         -->     eliminar
+
+
+
+Types
+
+Primitive : for storing simple values
+*   it doesn't need to allocate memory
+*   it doesn't have members
+*   for each variable declared, it will include a memory location for each one
+
+type        bytes   range
+
+byte        1       [-128, 127]
+short       2       [-32k, 32k]
+int         4       [-2B, 2b]
+long        8
+float       4
+double      8
+char        2       A, B, C
+bollean     1       true | false
+
+Reference: for storing complex objects
+*   It need allocate memory for this variable
+*   The variables will be allocate to the refecrence, so, the reference types are copied by the references
+
+Strings
+
+*   String are reference types.
+*   Java strings are immutable, when we use methods of string these return a new string
+
+Escape Sequences
+
+backslash:              scape double qoute
+double backslash:       scape backslash
+\n:                     insert new line
+\t:                     insert tab
+
+Arrays
+
+*   Arrays are save by reference type
+*   it cannot add or remove date
+
+
+Multi-dimensional Array
+
+* Is repesented by int [][]
+
+Constant
+
+*   it use reserved word final
+
+Arithmetic Expressions
+
+*   addition: +
+*   substraction: -
+*   multiplication: *
+*   divition: / --> depend of the type 
+
+Order of operation
+
+0:  parentesis
+1:  multiplication
+2:  divition
+3:  addition 
+4:  substraction
+
+Cast
+
+Implicit casting:   Automatic casting 
+
+Math
+
+round:  return the round number EX. 1.1 = 1
+ceil:   return the next int value EX. 1.1 = 2
+floor:  retorn the before value EX. 1.1 = 1
+max:    return the max over two values
+min: 
+random:
+
+Number format
+NumberFormat getCurrency, getPercent
+
+Comparation 
+
+== => compare primitive types
+
+logical operators
+
+&&  and
+||  or
+
+conditions
+
+if
+else if
+else
+

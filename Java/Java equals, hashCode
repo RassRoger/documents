@@ -1,0 +1,198 @@
+Java equals, hashCode
+
+Java equals() and hashCode() methods are present in Object class. 
+
+	Java equals()
+
+		public boolean equals(Object obj) {
+	        return (this == obj);
+		}
+
+		*	For any object x, x.equals(x) should return true.
+
+		*	For any two object x and y, x.equals(y) should return true if and only if y.equals(x) returns true.
+
+		*	For multiple objects x, y, and z, if x.equals(y) returns true and y.equals(z) returns true, then x.equals(z) should return true.
+
+		*	Multiple invocations of x.equals(y) should return same result, unless any of the object properties is modified that is being used in the equals() method implementation.
+
+		*	Object class equals() method implementation returns true only when both the references are pointing to same object.
+
+
+	Java hashCode()
+
+		Java Object hashCode() is a native method and returns the integer hash code value of the object.
+
+			*	Multiple invocations of hashCode() should return the same integer value, unless the object property is modified that is being used in the equals() method.
+
+			*	An object hash code value can change in multiple executions of the same application.
+
+			*	If two objects are equal according to equals() method, then their hash code must be same.
+
+			*	If two objects are unequal according to equals() method, their hash code are not required to be different. Their hash code value may or may-not be equal.
+
+
+
+	Importance of equals() and hashCode() 
+
+		Java hashCode() and equals() method are used in Hash table based implementations in java for storing and retrieving data. 
+
+		The implementation of equals() and hashCode() should follow these rules.
+
+			*	If o1.equals(o2), then o1.hashCode() == o2.hashCode() should always be true.
+
+			*	 If o1.hashCode() == o2.hashCode is true, it doesn’t mean that o1.equals(o2) will be true.
+
+	When to override equals() and hashCode() methods?
+
+		When we override equals() method, it’s almost necessary to override the hashCode().
+
+		If you are planning to use a class as Hash table key, then it’s must to override both equals() and hashCode() methods.
+
+		public class HashingTest {
+
+			public static void main(String[] args) {
+				Map<DataKey, Integer> hm = getAllData();
+
+				DataKey dk = new DataKey();
+				dk.setId(1);
+				dk.setName("Pankaj");
+				System.out.println(dk.hashCode());
+
+				Integer value = hm.get(dk);
+
+				System.out.println(value);
+
+			}
+
+			private static Map<DataKey, Integer> getAllData() {
+				Map<DataKey, Integer> hm = new HashMap<>();
+
+				DataKey dk = new DataKey();
+				dk.setId(1);
+				dk.setName("Pankaj");
+				System.out.println(dk.hashCode());
+
+				hm.put(dk, 10);
+
+				return hm;
+			}
+
+		}
+
+		*	When we run above program, it will print null. It’s because Object hashCode() method is used to find the bucket to look for the key. 
+
+
+
+	Implementing equals() and hashCode() method
+
+		We can define our own equals() and hashCode() method implementation but if we don’t implement them carefully, it can have weird issues at runtime. 
+
+		@Override
+		public int hashCode() {
+			final int prime = 31;
+			int result = 1;
+			result = prime * result + id;
+			result = prime * result + ((name == null) ? 0 : name.hashCode());
+			return result;
+		}
+
+		@Override
+		public boolean equals(Object obj) {
+			if (this == obj)
+				return true;
+			if (obj == null)
+				return false;
+			if (getClass() != obj.getClass())
+				return false;
+			DataKey other = (DataKey) obj;
+			if (id != other.id)
+				return false;
+			if (name == null) {
+				if (other.name != null)
+					return false;
+			} else if (!name.equals(other.name))
+				return false;
+			return true;
+		}
+
+		*	If you will run the test program again, we will get the object from map and program will print 10.
+
+
+
+
+	What is Hash Collision
+
+		The phenomenon when two keys have same hash code is called hash collision. If hashCode() method is not implemented properly, there will be higher number of hash collision and map entries will not be properly distributed causing slowness in the get and put operations. This is the reason for prime number usage in generating hash code so that map entries are properly distributed across all the buckets.
+
+		In very simple terms, Java Hash table implementations uses following logic for get and put operations.
+
+		1.-	First identify the “Bucket” to use using the “key” hash code.
+
+		2.-	If there are no objects present in the bucket with same hash code, then add the object for put operation and return null for get operation.
+
+		3.-	If there are other objects in the bucket with same hash code, then “key” equals method comes into play.
+
+			*	If equals() return true and it’s a put operation, then object value is overridden.
+
+			*	If equals() return false and it’s a put operation, then new entry is added to the bucket.
+
+			*	If equals() return true and it’s a get operation, then object value is returned.
+
+			*	If equals() return false and it’s a get operation, then null is returned.
+
+
+	Best Practices for implementing equals() and hashCode() method
+
+		*	Use same properties in both equals() and hashCode() method implementations, so that their contract doesn’t violate when any properties is updated.
+
+		*	It’s better to use immutable objects as Hash table key so that we can cache the hash code rather than calculating it on every call. That’s why String is a good candidate for Hash table key because it’s immutable and cache the hash code value.
+
+		*	Implement hashCode() method so that least number of hash collision occurs and entries are evenly distributed across all the buckets.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

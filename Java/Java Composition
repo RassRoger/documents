@@ -1,0 +1,70 @@
+Java Composition
+
+	Composition in java is the design technique to implement has-a relationship in classes. We can use java inheritance or Object composition in java for code reuse.
+
+	Java composition is achieved by using instance variables that refers to other objects. For example, a Person has a Job. Let’s see this with a java composition example code.
+
+
+	package com.journaldev.composition;
+
+	public class Job {
+	    private String role;
+	    private long salary;
+	    private int id;
+	        
+	    public String getRole() {
+	        return role;
+	    }
+	    public void setRole(String role) {
+	        this.role = role;
+	    }
+	    public long getSalary() {
+	        return salary;
+	    }
+	    public void setSalary(long salary) {
+	        this.salary = salary;
+	    }
+	    public int getId() {
+	        return id;
+	    }
+	    public void setId(int id) {
+	        this.id = id;
+	    }
+	}
+
+
+	package com.journaldev.composition;
+
+	public class Person {
+
+	    //composition has-a relationship
+	    private Job job;
+	   
+	    public Person(){
+	        this.job=new Job();
+	        job.setSalary(1000L);
+	    }
+	    public long getSalary() {
+	        return job.getSalary();
+	    }
+
+	}
+
+	*	Benefit of using composition in java is that we can control the visibility of other object to client classes and reuse only what we need.
+
+
+	Composition vs Inheritance
+
+		One of the best practices of Java programming is to “favor composition over inheritance”
+
+		*	Composition helps us in providing controlled access to the superclass methods whereas inheritance doesn’t provide any control of the superclass methods, this is also one of the major advantages of composition over inheritance.
+
+		*	Another benefit with composition is that it provides flexibility in the invocation of methods. 
+
+		*	Unit testing is easy in composition because we know what all methods we are using from superclass and we can mock it up for testing whereas in inheritance we depend heavily on superclass and don’t know what all methods of superclass will be used, so we need to test all the methods of superclass, that is an extra work and we need to do it unnecessarily because of inheritance.
+
+
+
+
+
+

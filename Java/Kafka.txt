@@ -1,0 +1,38 @@
+Kafka
+
+Apache Kafka is a distributed event streaming platform that is designed to handle large volumes of data in real-time.
+
+The Kafka architecture consists of four main components: producers, brokers, consumers, and ZooKeeper.
+
+	Producers: Producers are clients that publish messages to Kafka topics. They can be any type of application or system that generates data, such as sensors, web servers, or databases. When a producer publishes a message to a topic, it sends the message to a Kafka broker.
+
+	Brokers: Brokers are the servers that form the Kafka cluster. They are responsible for receiving messages from producers, storing the messages in a distributed commit log, and serving the messages to consumers. Each broker in the Kafka cluster is identified by a unique integer called a broker ID.
+
+	Consumers: Consumers are clients that read messages from Kafka topics. They can be any type of application or system that processes data, such as analytics engines, search engines, or machine learning algorithms. When a consumer subscribes to a topic, it receives messages from one or more partitions of the topic.
+
+	ZooKeeper: ZooKeeper is a distributed coordination service that is used by Kafka to manage the cluster state, handle leader election, and perform other administrative tasks. It maintains a list of all brokers in the Kafka cluster, along with their current state and metadata.
+
+The Kafka messaging model is based on topics and partitions. 
+	
+	A topic is a logical category or feed name to which messages are published. Each topic is divided into one or more partitions, which are ordered, immutable sequences of messages that can be stored on different brokers in the Kafka cluster.
+
+When a producer publishes a message to a topic, it specifies the topic name and a key that is used to determine the partition to which the message is written. The partition is chosen based on the hash of the key, so messages with the same key are always written to the same partition. Each partition is replicated across multiple brokers to ensure high availability and durability.
+
+Consumers can subscribe to one or more topics and read messages from one or more partitions. When a consumer reads messages from a partition, it maintains its own offset, which is the position of the last consumed message in the partition. This allows consumers to read messages at their own pace and resume reading from where they left off in case of failures.
+
+The Kafka architecture provides a scalable, fault-tolerant, and high-performance platform for building real-time data pipelines and streaming applications. Its distributed nature allows it to handle large volumes of data and provide low-latency access to data across multiple applications and systems.
+
+Partitions, replication factor, and retention period are important concepts in Apache Kafka that determine how data is stored, replicated, and retained in a Kafka cluster.
+
+	Partitions: A Kafka topic is divided into one or more partitions, which are essentially ordered and immutable sequences of records. Each partition can be stored on a different Kafka broker, allowing Kafka to distribute the load of reading and writing data across multiple nodes. This allows Kafka to scale horizontally and handle large amounts of data.
+
+	Replication factor: To ensure high availability and fault tolerance, Kafka replicates each partition across multiple brokers. The number of replicas is determined by the replication factor, which specifies the number of copies of each partition that should be maintained. For example, if the replication factor is 3, then each partition will be replicated three times across three different brokers. This means that even if one or two brokers fail, the data will still be available.
+
+	Retention period: Kafka topics can be configured with a retention period, which specifies how long Kafka should retain messages in the topic before deleting them. This can be useful for keeping track of recent data or for implementing data retention policies. Kafka supports two types of retention period: time-based and size-based. Time-based retention policies delete messages that have been in the topic for a certain amount of time, while size-based policies delete messages based on the total size of data stored in the topic.
+
+
+Start Kafka
+
+bin/zookeeper-server-start.sh config/zookeeper.properties
+bin/kafka-server-start.sh config/server.properties
+

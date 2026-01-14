@@ -1,0 +1,13 @@
+Event Loop
+
+Its main function is to check whether the call stack is empty or not.
+If the call stack turns out to be empty, the event loop proceeds to execute all the callbacks waiting in the task queue. Inside the task queue, the tasks are broadly classified into two categories, namely micro-tasks and macro-tasks.
+
+Micro-tasks
+
+Micro-tasks are often scheduled for things that are required to be completed immediately after the execution of the current script. On completion of one macro-task, the event loop moves on to the micro-task queue. The event loop does not move to the next task outside of the micro-task queue until the all the tasks inside the micro-task queue are completed. This implies that the micro-task queue has a higher priority.
+Once all the tasks inside the micro-task queue are finished, only then does the event loop shifts back to the macro-task queue. 
+
+The primary reason for prioritizing the micro-task queue is to improve the user experience.
+
+Macro-tasks 

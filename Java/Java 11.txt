@@ -1,0 +1,487 @@
+Java 11: Que debes saber:
+
+Tipos de Datos:
+
+byte	1 byte	Stores whole numbers from -128 to 127
+short	2 bytes	Stores whole numbers from -32,768 to 32,767
+int		4 bytes	Stores whole numbers from -2,147,483,648 to 2,147,483,647
+long	8 bytes	Stores whole numbers from -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807
+float	4 bytes	Stores fractional numbers. Sufficient for storing 6 to 7 decimal digits
+double	8 bytes	Stores fractional numbers. Sufficient for storing 15 decimal digits
+boolean	1 bit	Stores true or false values
+char	2 bytes	Stores a single character/letter or ASCII values
+
+Casteo:
+	- Hay 2 formas de casteo, ascendente y descendente.
+	- En el ascendente es automatico y va de la siguiente forma:
+		byte -> short -> char -> int -> long -> float -> double
+	- En el descentente es manual y va de la siguiente forma: 
+		double -> float -> long -> int -> char -> short -> byte
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+		
+Operadores:
+	Aritmeticos:
+	Oper	Nombre			Descripcion								Ejemplo
+	+		Addition		Adds together two values				x + y	
+	-		Subtraction		Subtracts one value from another		x - y	
+	*		Multiplication	Multiplies two values					x * y	
+	/		Division		Divides one value by another			x / y	
+	%		Modulus			Returns the division remainder			x % y	
+	++		Increment		Increases the value of a variable by 1	++x	
+	--		Decrement		Decreases the value of a variable by 1	--x
+	
+	Asignacion:
+	Operadore	Ejemplo		Similar a:
+	=			x = 5		x = 5	
+	+=			x += 3		x = x + 3	
+	-=			x -= 3		x = x - 3	
+	*=			x *= 3		x = x * 3	
+	/=			x /= 3		x = x / 3	
+	%=			x %= 3		x = x % 3	
+	&=			x &= 3		x = x & 3	
+	|=			x |= 3		x = x | 3	
+	^=			x ^= 3		x = x ^ 3	
+	>>=			x >>= 3		x = x >> 3	
+	<<=			x <<= 3		x = x << 3
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clase String:
+	- String es una clase inmutable la cual consiste en una coleccion de caracteres.
+	- Las cadenas son constantes, los valores no pueden ser cambiados una vez creados.
+	- Metodos:
+
+	METODO					DESCRIPCION																											TIPO DE RETORNO
+	--------------------------------------------------------------------------------------------------------------------------------------------------------------
+	charAt()				Retorna el caracter en el indice especificado (posicion)																char
+	codePointAt()			Retorna el valor Unicode del caracter especificado (posicion)															int
+	codePointBefore()		Retorna el valor Unicode del caracter anterior al especificado															int
+	codePointCount()		Retorna la cantidad de caracteres Unicode encontrados en la cadena														int
+	compareTo()				Compara 2 cadenas de forma lexicografica.																				int
+	compareToIgnoreCase()	Compara 2 cadenas de forma lexicografica, ignorando mayusculas y minusculas.											int
+	concat()				Adjunta una cadena al final de otra cadena.																				String
+	contains()				Comprueba si una cadena contiene una secuencia de caracteres.															boolean
+	contentEquals()			Comprueba si una cadena contiene exactamente la misma secuencia de caracteres del CharSequence o StringBuffer 			boolean
+	copyValueOf()			Returns a String that represents the characters of the character array													String
+	endsWith()				Checks whether a string ends with the specified character(s)															boolean
+	equals()				Compares two strings. Returns true if the strings are equal, and false if not											boolean
+	equalsIgnoreCase()		Compares two strings, ignoring case considerations																		boolean
+	format()				Returns a formatted string using the specified locale, format string, and arguments										String
+	getBytes()				Encodes this String into a sequence of bytes using the named charset, storing the result into a new byte array			byte[]
+	getChars()				Copies characters from a string to an array of chars																	void
+	hashCode()				Returns the hash code of a string																						int
+	indexOf()				Returns the position of the first found occurrence of specified characters in a string									int
+	intern()				Returns the canonical representation for the string object																String
+	isEmpty()				Checks whether a string is empty or not																					boolean
+	lastIndexOf()			Returns the position of the last found occurrence of specified characters in a string									int
+	length()				Returns the length of a specified string																				int
+	matches()				Searches a string for a match against a regular expression, and returns the matches										boolean
+	offsetByCodePoints()	Returns the index within this String that is offset from the given index by codePointOffset code points					int
+	regionMatches()			Tests if two string regions are equal																					boolean
+	replace()				Searches a string for a specified value, and returns a new string where the specified values are replaced				String
+	replaceFirst()			Replaces the first occurrence of a substring that matches the given regular expression with the given replacement		String
+	replaceAll()			Replaces each substring of this string that matches the given regular expression with the given replacement				String
+	split()					Splits a string into an array of substrings																				String[]
+	startsWith()			Checks whether a string starts with specified characters																boolean
+	subSequence()			Returns a new character sequence that is a subsequence of this sequence													CharSequence
+	substring()				Returns a new string which is the substring of a specified string														String
+	toCharArray()			Converts this string to a new character array																			char[]
+	toLowerCase()			Converts a string to lower case letters																					String
+	toString()				Returns the value of a String object																					String
+	toUpperCase()			Converts a string to upper case letters																					String
+	trim()					Removes whitespace from both ends of a string																			String
+	valueOf()				Returns the string representation of the specified value																String
+	
+	Caracteres especiales:
+	Escape character	Result	Description
+	\'		'			Single quote
+	\"		"			Double quote
+	\\		\			Backslash
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clase Math.
+	- Clase de Java la cual contiene metodos para realizar operaciones matematicas basicas, exponenciales, logaritmicas, cuadraticas y trigonometricas.
+
+	Method					Description	Return Type
+	abs(x)					Returns the absolute value of x																					double|float|int|long
+	acos(x)					Returns the arccosine of x, in radians																					double
+	asin(x)					Returns the arcsine of x, in radians																					double
+	atan(x)					Returns the arctangent of x as a numeric value between -PI/2 and PI/2 radians											double
+	atan2(y,x)				Returns the angle theta from the conversion of rectangular coordinates (x, y) to polar coordinates (r, theta).			double
+	cbrt(x)					Returns the cube root of x																								double
+	ceil(x)					Returns the value of x rounded up to its nearest integer																double
+	copySign(x, y)			Returns the first floating point x with the sign of the second floating point y											double
+	cos(x)					Returns the cosine of x (x is in radians)																				double
+	cosh(x)					Returns the hyperbolic cosine of a double value																			double
+	exp(x)					Returns the value of Ex																									double
+	expm1(x)				Returns ex -1																											double
+	floor(x)				Returns the value of x rounded down to its nearest integer																double
+	getExponent(x)			Returns the unbiased exponent used in x																					int
+	hypot(x, y)				Returns sqrt(x2 +y2) without intermediate overflow or underflow															double
+	IEEEremainder(x, y)		Computes the remainder operation on x and y as prescribed by the IEEE 754 standard										double
+	log(x)					Returns the natural logarithm (base E) of x																				double
+	log10(x)				Returns the base 10 logarithm of x																						double
+	log1p(x)				Returns the natural logarithm (base E) of the sum of x and 1															double
+	max(x, y)				Returns the number with the highest value																		double|float|int|long
+	min(x, y)				Returns the number with the lowest value																		double|float|int|long
+	nextAfter(x, y)			Returns the floating point number adjacent to x in the direction of y												double|float
+	nextUp(x)				Returns the floating point value adjacent to x in the direction of positive infinity								double|float
+	pow(x, y)				Returns the value of x to the power of y																				double
+	random()				Returns a random number between 0 and 1																					double
+	round(x)				Returns the value of x rounded to its nearest integer																	int
+	rint(x)					Returns the double value that is closest to x and equal to a mathematical integer										double
+	signum(x)				Returns the sign of x																									double
+	sin(x)					Returns the sine of x (x is in radians)																					double
+	sinh(x)					Returns the hyperbolic sine of a double value																			double
+	sqrt(x)					Returns the square root of x																							double
+	tan(x)					Returns the tangent of an angle																							double
+	tanh(x)					Returns the hyperbolic tangent of a double value																		double
+	toDegrees(x)			Converts an angle measured in radians to an approx. equivalent angle measured in degrees								double
+	toRadians(x)			Converts an angle measured in degrees to an approx. angle measured in radians											double
+	ulp(x)					Returns the size of the unit of least precision (ulp) of x															double|float
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Modificadores:
+	Modificadores de acceso:
+	
+		public			The code is accessible for all classes	
+		private			The code is only accessible within the declared class	
+		default			The code is only accessible in the same package. This is used when you don't specify a modifier.
+		protected		The code is accessible in the same package and subclasses. You will learn more about subclasses and superclasses in the Inheritance chapter
+
+	Modificadores no de acceso:
+		final			Attributes and methods cannot be overridden/modified
+		static			Attributes and methods belongs to the class, rather than an object
+		abstract		Can only be used in an abstract class, and can only be used on methods. 
+						The method does not have a body, for example abstract void run();. 
+						The body is provided by the subclass (inherited from). 
+		transient		Attributes and methods are skipped when serializing the object containing them
+		synchronized	Methods can only be accessed by one thread at a time
+		volatile		The value of an attribute is not cached thread-locally, and is always read from the "main memory"
+		
+------------------------------------------------	------------------------------------------------------------------------------------------------------------------
+
+Encapsulacion:
+	- El concepto de encapsulación hace que la data sensible se oculta del usuario, para esto se debe considerar lo siguiente:
+	- Las variables o atributos declarados deben ser de acceso privado.
+	- Se debe brindar metodos get() y set() para acceder y modificar los valores de una variable privada.
+	
+Herencia:
+	- Es posible heredar atributos y metodos de una clase hacia otra, se agrupa en 2 categorias:
+	- Hijo:	Es una clase que herda de otra.
+	- Padre: La clase la cual heredara.
+	- Para indicar herencia, se utiliza la palabra reservada extends.
+	
+Polimorfismo:
+	- Polimorfismo significa muchas formas y ocurre cuando tenemos muchas clases que se relacionan entre si por herencia.
+	- La herencia nos permite heredar metodos y atributos, en el polimorfismo se usan metodos para realizar diferentes tareas. Permite realizar una sola accion de diferentes formas.
+	
+Abstraccion:
+	- La abstraccion es el proceso por el cual se esconden ciertos detalles y se muestra solo la informacion escencial al usuario.
+	- La abstraccion se puede dar entre clases abstractas o interfaces abstractas
+	- Recordar que la palabra reservada abstract es un no-modificador de acceso.
+	- Una clase abstracta es una clase restringida que no puede ser usada para crear objetos. (Para acceder a ellos, se debe heredar desde otra clase.)
+	- Una clase abstracta puede tener ambos tipos de metodo, abstracto y regulares.
+	- Un metodo abstracto solo puede ser usado en una clase abstracta y no tiene un cuerpo. El cuerpo se desarrolla por una subclase (herencia).
+	
+Interfaces:
+	- Una forma de lograr la abstraccion es con interfaces.
+	- Una interfaz es una completa clase abstracta que se usa para definir metodos sin cuerpo.
+	- Para acceder a los metodos de una interfaz estaba debe tener una implementacion (Como herencia) por otra clase, usando la palabra reservada implements (en vez de extends). El cuerpo del metodo lo provee la clase que implementa la interfaz.
+	- Se pueden implementar muchas interfaces en una clase separandolos con ",".
+	
+Enum:
+	- Los Enum son una clase especial que representan un grupo de constantes (variables que no pueden ser cambiadas, como variables finales).
+	- Para crear un Enum se usa la palabra reservada Enum(sin class ni interface) y separan las constantes con una coma. Deben estar en mayusculas.
+	
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Array:
+	- Los arreglos se usan para guardar multiples valores en una sola variables, para declarar un array se utilizan los corchetes [].
+	- Para acceder al valor de un arreglo se hace mediante el indice, el cual inicia en 0.
+Set:
+	- Es una lista de elementos los cuales son unicos entre si.
+ArrayList:
+	- Es un arreglo pero redimensionable.
+	- La diferencia entre un Array y un ArrayList es que el tamaño del Array una vez definido no puede ser cambiado.
+LinkedList:
+	- Es una coleccion que puede contener multiples objetos del mismo tipo, como los ArrayList.
+	- La clase LinkedList tiene los mismos metodos que ArrayList porque ambos implementan la interfaz List.
+	- Sin embargo si bien pueden usarse de la misma forma, tienen ciertas diferencias:
+		- Como funciona un ArrayList:
+			- Un ArrayList tiene por dentro un Array, cuando un elemento se añade, se agrega al Array. Si el Array no es muy grande, un nuevo Array es creado reemplazando al anterior el cual es removido.
+		- Como funciona un LinkedList:
+			- LinkedList almacena los items en contenedores, la lista tiene un enlace al primer contenedor y cada contenedor tiene un enlace hacia el contenedor previo, para agregar un elemento a la lista, el elemento es depositado en un contenedor el cual es enlazado a otro contenedor en la lista.
+	- La recomendación es usar ArrayList para almacenar y acceder a la informacion y usar LinkedList para manipular la informacion.
+HashMap:
+	- En un HashMap, los valores se almacenan en pares de Key/Value y puedes acceder a ellos en base al indice de otro tipo, ejemplo String.
+	- Puedes almacenar llaves y valores de diferentes, por ejemplo llaves de String con valores de Integer, o llaves String y valores String, etc.
+	- Metodos:
+		.put() : añade un nuevo item a la lista.
+		.get(key) : busca un elemento en base a su llave:
+		.remove(key): elimina un elemento en base a su llave:
+		.clear() : limpia todos los items de la lista.
+		.size() : tamaño de la lista.
+		.keySet() : obtiene solo la lista de llaves.
+HashSet:
+	- Es una coleccion de objetos donde cada item es unico
+	- Se usa el metodo .contains(Value) para verificar si un item existe.
+Iterator:
+	- Es un objeto que se usa para recorrer colecciones.
+	- Para recorrer un Iterator se usa el metodo .hasNext() y next()
+	
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Java I/O
+	- Es un concepto usado para procesar inputs y output se encuentra en el paquete java.io
+	- Se puede administrar archivos con el API I/O de java.
+	- Se tienen 3 streams basicos creados por java para el manejo:
+		- System.out: estandar para streams de salida.
+		- System.in: estandar para streams de entrada.
+		- System.err: estandar para streams de error.
+	- InputStream:
+		- Las aplicaciones usan el InputStream para leer datos de una fuente, puede ser un archivo, un arreglo, dispositivos perifericos o sockets.
+	- OutputStream:
+		- Las aplicaciones usan el OutputStream para escribir datos a un destino, puede ser un archivo, un arreglo, dispositivos perifericos o sockets.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clases Wrapper:
+	- Son clases que proveen metodos para trabajar con tipos de datos primitivos.
+	
+	Primitive Data Type		Wrapper Class
+	byte						Byte
+	short						Short
+	int							Integer
+	long						Long
+	float						Float
+	double						Double
+	boolean						Boolean
+	char						Character
+	
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Clase Throwable:
+	- Es la clase padre de todas las excepciones en Java. Solo los objetos que son instanciados por esta clase o sus hijos, son lanzadas por la JVM o pueden ser lanzadas  por la declaración throw.
+	- De forma similar, solo esta clase o sus hijas pueden ser argumentos en la clausula catch()
+	- Throwable o cualquiera de sus hijos que no sea una subclase de RunTimeException o Error se consideran excepciones comprobadas.
+	- La instancia de 2 subclases que son Error y Exception son las que se usan de forma convencional cuando una situacion de excepcion ocurre. Tipicamente estas instancias se crean en el contexto de una excepcion y contiene informacion de la misma.
+	- Una de las razones por las cuales la clase Throwable tiene una causa es que se construye a bajo nivel de abstracion con lo que la operacion a alto nivel falla durante la ejecucion.
+	- Metodos mas usados:
+		.getCause(): retorna la causa del error o nulo en caso se desconosca
+		.getMessage(): retorn el mensaje detallado del error.
+		.getLocalizedMessage(): Crea una descripcion focalizada del error.
+	
+Clase Exception:
+	- Es un hijo de Throwable.
+	- Se refiere a un evento ocurrido durante la ejecución del programa que interrumpe el flujo normal de las instrucciones.
+	- Existen excepciones en tiempo de ejecucion y en tiempo de compilacion.
+	- Hay 2 tipos de excepciones, verificadas y no verificadas.
+	- Una excepcion se puede recuperar en un bloque try / catch.
+	- Excepciones mas conocidas:
+		- RunTimeExcepcion: Son para errores en tiempo de ejecucion de la JVM, son excepciones no verificadas.
+			- Excepciones conocidas:
+				- BufferOverflowException: La capacidad del buffer se ha sobrecargado.
+				- ClassCastException: Se esta intentando castear a una clase de la cual no es una instancia.
+				- DateTimeException: Problemas en la creacion, calculo y manipulacion de fechas y horas.
+				- IllegalArgumentException: Se indica que a un metodo le ha llegado un argumento que no esta permitido.
+				- IndexOutOfBoundsException: El indice al arreglo que se refiere esta fuera del rango.
+				- NoSuchElementException: Indica que el elemento al cual quiere accederse no existe.
+				- NullPointerException: Cuando la aplicacion intenta usar un objeto nulo cuando se requiere, que incluye:
+					- Llamar el metodo de una instancia de un objeto nulo.
+					- Acceder o modificar un campo de un objeto nulo.
+					- Calcular el tamaño de un nulo como si fuera un arreglo.
+					- Acceder a los campos de un arreglo que esten nulos.
+				- UnsupportedOperationException: Indica que la operacion requerida no se encuentra soportda.
+				- ArrayIndexOutOfBoundsException: Indica que un arreglo ha sido accedido con un indice incorrecto, puede ser negativo o mayor al tamaño del arreglo.
+		- IOException: Son para errores ocurridos en la lectura o escritura de datos.
+		
+	
+Clase Error:
+	- Es un hijo de Throwable.
+	- Los errores por lo general estan relacionados a los recursos del sistema.
+	- No puede ser atrapado o manejado.
+	- Indica problemas serios.
+	- Ocurren en tiempo de ejecución.
+	- Son errores no verificadoos.
+	
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+HashCode: Es el valor de 32 bits que identifica la instancia de una clase.
+
+final: Permite que la clase no pueda ser heredada de ninguna otra.
+
+Collectors:
+	- Es una clase de utilidad y final que provee metodos y algoritmos para reduccion, acumulacion y añadir elementos a una coleccion.
+	- Se tienen diferentes Collectors que hacen mas sencilla la recopilacion de datos.
+	- Collector es una interfaz que su implementacion es retornar los metodos implementados en la clase Collectors.
+
+Lambdas:
+	- Las funciones lambdas fueron agregadas en JAVA 8.
+	- Antes de las lambdas es hacia por hilos, implementando la Interfaz Runnable o exentiendo de la clase Thread
+	- Una funcion tiene 4 propiedades:
+		- Nombre de la funcion.
+		- Lista de parametros.
+		- Cuerpo de la funcion.
+		- Tipo de retorno.
+	- Si la funcion lambda solo tiene 1 linea de codigo, no necesita los corchetes.
+	- Solo se pueden convertir a lambda las funciones que tengan solo 1 metodo abstracto
+	- Por debajo, por cada implementacion se esta creando un archivo .class pero con lambda esto no ocurre, se invoca de forma Dinamica es decir en tiempo de ejecucion y no compilacion.
+	- De igual forma inferencia de tipos, es decir el compilador detecta el tipo estatico sin especificarlo de forma explicita, asi como también el tipo de retorno y el tipo de los metodos.
+	
+	Interfaz Funcional:
+		- Una interfaz funcional solo tiene 1 metodo abstracto.
+		- La interfaz funcional se declara con la anotacion @FuncionalInterfaz
+		- Se puede utilizar para brindar implementaciones en el camino.		
+		
+	Programacion Funcional:
+		- La programacion funcional esta dentro de la programacion declarativa.
+		- Existen otras interfacez funcionales que se encuentran dentro del packete java.util, las mas usadas son: Predicate, Consumer, Function, Supplier
+			- Predicate: Ingresa un tipo T y retorna un boolean.
+			- Consumer: Ingresa un tipo T y no retorna nada.
+			- Function: Ingresa un tipo T y sale un tipo R.
+			- Supplier: No ingresa nada y retorna un tipo T.
+			- UnaryOperator: Ingresa un tipo T y retorna un tipo T. (Extencion de Function).
+			- BinaryOperator: Ingresan 2 tipos iguales T y retorna un tipo T.
+			- BiPredicate: Ingresan 2 tipos L y R y retorna un booleano.
+			- BiConsumer: Ingresan 2 tipos T y U y no retorna nada.
+			- BiFunction: Ingresan 2 tipos T y U y retorna un tipo R.
+			
+	Referencia de Metodos:
+		- Existen 4 tipos de referencias de metodos:
+			- object::instanceMethod	: instancia un metodo de un objeto. System.out::println
+			- Class::staticMethod
+			- Class::instanceMethod		: instancia un metodo de una clase. Math::random
+			- Class::new
+
+Optional: java.util.Optional<T>
+	- Soluciona los problemas de nullPointerException.
+	- Cuando un valor es nulo genera una exepcion si se intenta operar con el y detiene el programa.
+	- La clase Optional tiene metodos para poder trabajar con el null.
+	- Los objetos creados de Optional son inmutables una vez creados.
+	- Metodos para obtener el valor de un Optional:
+		- Optional.get() -> Si no estas seguro de que si o si el valor estará presente, no uses este metodo. -> NoSuchElementException.
+		- Optional.isPresent() -> Si el valor esta presente entonces retorna un valor, sino hace otra cosa.
+		- Optional.orElse() -> Da un valor por defect en caso el valor no este presente.
+		- Optional.orElseThrow() -> Si no encuentra el error retorna una exception controlada.
+	- Operaciones con Optional:
+		- Optional.map() -> Cambia el valor que viene del optional por otro, retorna el tipo de Dato.
+		- Optional.filter() -> Si el valor esta presente y coincide con el predicado (condicion) retorna un Optional con el valor, sino retorna un Optional empty.
+		- Optional.flatMap() -> Cambia el valor que viene del optional por otro, retorna el tipo de dato contenido en el Optional, retorna Optional.
+		- Optional.ifPresent() -> Ejecuta un Consumer si el valor esta presente, en caso contrario no ocurre nada.
+		- Optional.ifPresentOrElse() -> Ejecuta un consumer si el valor esta presente, caso contrario ejecuta una segunda accion.
+		- Optional.stream() -> retorna el valor del Optional como un stream para ser trabajado como tal.
+		- Optional.or() -> Retorna el valor del optional de existir, sino retorna un nuevo valor.
+		- Optional.equals() -> Compara el contenido de 2 optional, si ambos son empty o si ambos comparten el mismo valor por el metodo equals.
+		- Optional.hashCode() -> Devuelve el hashcode del valor del optional, si no existe devuelve 0.
+
+Programacion funcional a profundidad:
+	- La programacion funcional es otro paradigma de programacion donde todo se hace en forma de funciones matematicas puras.
+	- Se realizan los calculos en base a proveer algoritmos y datos.
+	- Usa los datos proveeidos y realiza los calculos, no tiene nada que ver con los datos de los objetos.
+	- Que resolver en vez de como resolverlo.
+	- El paradigma se base en calculos de expresiones lambda.
+	- Conceptos bases.
+		- Las funciones como ciudadanos de primera clase.
+			- En java tradicional, se tratan a los objetos como primera clase.
+			- POO: int result = myFunction(int a);
+			- Functional: Function aFun = myFunction(Function b);
+		- Funciones puras.
+			- La salida de una funcion pura depende solo de:
+				a) Sus parametros de entrada.
+				b) Su algoritmo interno.
+			- y = f(x)
+			- No tiene efectos secundarios: No hace nada mas que su propio algoritmo.
+			- Las funciones puras nunca cambian el estado de las variables
+		- Funciones de alto orden.
+			- Son funciones que pueden tener mas de una funcion como parametro y retornar otra funcion, o retornar funciones nada mas.
+		- Referencia transparente:
+			- Transparencia referente es una propiedad de una funcion, variable o expresion donde la expresion puede ser reemplazada por su valor evaluado sin afectar el comportamiento de un programa.
+			- La transparencia se refiere a que los cambios no deben afectar el efecto.
+	- Tecnicas: 
+		- Encadenamiento funcional: Es una tecnica que permite llamar a una funcion detras de otra.
+			- Ejemplo: obj.function1().function2().function3()
+		- Composición funcional: Es la inversa del encadenamiento, se ejecuta primero la ultima hacia la primerae.
+			- Ejemplo: a.compose(b), primero se ejecuta b y luego a.
+		- Cierres:
+		- Currificacion: Transformar una funcion que utiliza multiples argumentos en una secuencia de funciones que usan un unico argumento.
+		- Evaluación perezosa: 
+		- Optimizacion de llamadas de cola
+		
+Patrones de Diseño:
+	- Los patrones de diseño son guias para el comportamiento de objetos.
+	Iterator: java.util.Iterator java.util.Enumeration
+		- Trata sobre el acceso a los elementos de un contenedor sin exponerlos.
+		- Permite tener un camino de acceso a los elementos de una coleccion de objetos en forma secuencial sin necesidad de saber su representacion interna.
+	Strategy: 
+		- Se usa cuando se tiene multiples soluciones o algoritmos para resolver una tarea especifica y el cliente decide cual sera la implementacion especifica que va a ser utilizada en tiempo de ejecucion.
+	Decorator:
+		- Se usa para modificar la funcionalidad de un objeto en tiempo de ejecucion sin afectar otras instancias de la misma clase.
+	Factory:
+		- Se enfoca en como es crea un objeto sin exponer la logica de creacion.
+	Builder:
+		- Provee flexibilidad en la creación de objetos.		
+
+Streams:
+	- Se introdujo en JAVA 8
+	- Se puede manejar los datos de forma declarativa y funcional.
+	- Stream no es una coleccion ni contenedor.
+	- Los streams obtienen datos de una fuente, hace el proceso y luego retorna los datos a un contenedor que quiera el usuario o solo consume los datos.
+	- El codigo es mas limpio y legible.
+	- Tambien se pueden procesar en paralelo.
+	- Un Stream pipeline se refiere a todos los metodos ejecutados uno tras otro en un Stream.
+		- Tiene una fuente de datos.
+		- Tiene cero o mas metodos intermedios.
+		- Tiene una operacion final.
+		- Un stream tiene apertura y cierre, con lo cual es inmutable, una vez cerrado ya no se puede utilizar.
+	- Funciones mas utilizadas:
+		- Filter: Toma un predicado(obtiene algo y devuelve un boolean) para realizar un filtro.
+		- Map: Toma una Funcion (A,B) obtiene algo y retorna otra cosa.	
+		- Reduce: Reduce los elementos de un stream.
+		- PeeK: permite actuar con los datos pero devuelve el mismo stream.
+	- Las operaciones intermedias son perezosas, es decir solo se activan cuando se ejecutan.
+	- NumericStreams: Permiten tener metodos matematicos para el manejo de datos.
+		- Map: retorna objects
+		- MapToDouble: retorna double primitivos, ahorra la consulta.
+		- MapToInteger: retorna integer primitivos, ahorra la consulta.
+		- MapToLong: retorna long primitivos, ahorra la consulta.
+		- Hay que tener en cuenta la diferencia entre el objeto Double, Integer y Long con los tipos de datos primitivos.
+		- Metodos importantes:
+			- sum() : suma todos los numeros en el stream.
+			- max() : retorna el numero maximo en el stream como un OptionalInt primitivo.
+			- min() : retorna el numero minimo en el stream como un OptionalInt primitivo.
+			- average() : retorna el promedio de los numeros en el stream como un OptionalInt primitivo.
+			- summaryStatics() : Devuelve 5 datos: El conteo de valores, el minimo, el maximo, el promedio y la suma.
+	- Las colecciones de datos lineales se pueden transformar en streams, pero los map no porque son pares de valores.
+	- Para hacer la conversion de un Map a stream se realiza de las siguientes formas:
+		- Metodo .entrySet().stream() para obtener ambos datos de entrada.
+		- Metodo .values().stream() para obtener los valores.
+		- Metodo .keySet().stream() para obtener los valores de las llaves.
+	- Stream infinitos:
+		- Stream.iterate(a, a -> a - b).limit(15) : de esta forma se crean streams con ciertas condiciones.
+		- Stream.generate(() -> "Hello") : Requiere un supplier y va a ejecutar ese supplier dentro del stream.
+	- FLATMAP:
+		- Consume una funcion y un mapper y retorna un stream. Se usa para combinar streams y obtener los datos del mismo.
+	- Parallel Stream.
+		- Es lo mismo que los Streams solo que se ejecutan en hilos paralelos y esto depende de la cantidad de nucleos del procesador y el procedimiento que queremos realizar.
+		- Se puede configurar la cantidad de nucleos que queremos utilizar para el paralelismo.
+		- ForkJoinPool se usa para configurar la cantidad de hilos que queremos utilizar.
+		- Se recomienda que para calculos intensivos el numeros de hilos sea menor que la cantidad de nucleos.
+		- Se recomienda para Input y Outpot operations el numero de hilos sea mayor que el numero de nucleos, ya que la aplicacion esta inactiva la mayor parte del tiempo.
+		- Por defecto, el JVM toma 1 nucleo del procesador para la clase Main.
+	- Interfaz Spliterator:
+		- Es un objeto especial en el que se contruye para conectar a una fuente de datos personlizada, que no sean colecciones.
+		- Podemos conectar un stream a una fuente de datos.
+		- Tiene 4 metodos abstractos y varios por defecto.
+			- boolean tryAdvance(Consumer<? super T> action);
+			- Spliterator<T> trySplit();
+			- long estimateSize();
+			- int characteristics();
+				- ORDERED: Significa que esta ordenado.
+				- DISTINCT: No hay valores duplicados.
+				- SORTED: Indica si esta creado a partir de un filtro.
+				- SIZED: El tamaño del stream.
+				- NONNULL: No hay valores nules.
+				- INMUTABLE: Que no se puede modificar.
+				- CONCURRENT: Signfica que el string tiene datos concurrentes.

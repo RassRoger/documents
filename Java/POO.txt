@@ -1,0 +1,201 @@
+Preparacion para la entrevista: 
+
+POO:
+Paradigma de programación, es decir guías de como programar.
+Antes era procedural: Se forma secuencial.
+
+Un objeto es un conjunto de metodos y atributos que definen su comportamiento.
+La clase es la definicion del objeto, como una plantilla de la cual a partir de ella se puede crear instancias de objetos de esa clase.
+
+API (Application Programming Interface): 
+	- Es una pieza de software la cual permite intercambiar información entre 2 aplicaciones, simplifica la arquitectura, hace mas rapido compartir y procesar  de flujos de datos.
+	- Estilos de APIs más comunes:
+		- REST (Representation State Transfer):
+			- Es un estilo de arquitectura, la cual combina la arquitectura cliente servidor con restricciones adicionales las cuales definen una interfaz uniforme. Los desarrolladores pueden implementarlas de muchas formas.
+			- Cuando un cliente hace una peticion mediante una API RESTful, esta transfiere una representacion del estado del recurso a un endpoint. Esta informacion se entrega en muchos formatos HTTP, por ejemplo JSON, PHP, XLT como otros.
+			- REST es un conjunto de reglas versatiles que se pueden implementar en base a su necesidad, haciendo de las APIs REST rapidas y adaptables mas que otro tipo de APIs. 
+			- Debido a sus bajos requerimientos de seguridad, compatiblidad con navegadores, acceso a data correcta y mas, este estilo es de los mas comunes en internet, incluso considerado mas directo que SOAP
+		- SOAP (Simple Object Access Protocol)
+			- Es un protocolo de comunicacion de sistemas que se conectan usando HTTP con XML, por lo general se usan para almacenar usuarios y contraseñas.
+			- La ventaja de SOAP es que el manejo de errores es mas detallado y manejable.
+			
+HTTP:
+	Principales codigos de respuesta:
+		Respuestas informativas (100–199).
+		Respuestas satisfactorias (200–299).
+			GET: El recurso se ha obtenido y se transmite en el cuerpo del mensaje.
+			HEAD: Los encabezados de entidad están en el cuerpo del mensaje.
+			PUT o POST: El recurso que describe el resultado de la acción se transmite en el cuerpo del mensaje.
+			TRACE: El cuerpo del mensaje contiene el mensaje de solicitud recibido por el servidor.
+		Redirecciones (300–399).
+		Errores de los clientes (400–499).
+		Errores de los servidores (500–599).
+
+
+PRINCIPIOS DE LA PROGRAMACION:
+
+SOLID:
+Single Responsability:
+	- Cada clase tiene una sola responsabilidad, es decir de una sola parte del sistema, una sola cosa, por ejemplo si tenemos una clase que crea usuarios pero dentro de la creacion estamos incluyendo el codigo para encriptar su clave, estariamos rompiendo el principio, la idea es que cada clase sea independiente.
+	
+Open Close:
+	- Una entidad de software debe estar abierta para creacion pero cerrada para modificacion, si deseas añadir una funcionalidad no debes modificar el codigo, debes hacerlo aparte, aqui se practica herencia y polimorfismo.
+	
+Liskov Substitution:
+	- Toda clase que es hija de una clase debe poder implementarse como si fuera el padre.
+	
+Interface Segretation:
+	- Sugiere que una clase no deberia de ser forzada a implementar metodos que no necesita. Las clases deberian de ser pequeñas y especializadas 
+	
+Dependency Inversion
+	- Los modulos de alto nivel no pueden depender de bajo nivel y viceversa, pero ambos deberian de depender de abstracciones
+	
+Resumen:
+- Codigo mantenible, legible y facil de entender y cambiar.
+
+KISS | KEEP IT SIMPLE, STUPID:
+- Matener la cosas simples
+- La implementacion debe ser sencilla
+- Evitar soluciones muy complejas.
+
+DRY | DONT REPEAT YOURSEALF:
+- No repetir codigo, es similar al principio de responsabilidad unica
+- Codigo legible, reusable, testeable, mantenible, desarrollo mas rapido.
+
+YAGNI | YOU ARENT GONNA NEED IT :
+- Evitar tener codigo que no sea necesario.
+- Si no lo necesitas simplemente no lo implementes.
+- Evitar codigo inflado.
+
+PATRONES DE DISEÑO:
+- Un patron de diseño es una receta, un plan de accion, una descripcion de un problema y como solucionarlo, define una solucion a un problema recurrente.
+
+- Patrones creacionales:
+	- Solucionar problemas para creacion de objetos.
+	1.- FACTORY:
+		- El metodo responsable de la creacion de objetos de forma polimorfica, se utilizan las interfaces por lo cual no se genera dependencia entre las mismas.
+	2.- ABSTRACT FACTORY:
+		- Es la reduccion de muchas factorias individuales, se tendria una factoria abstracta que implemente las demas factorias.
+	3.- SINGLETON:
+		- Asegurar de que existe solo una instancia de una clase concreta y solo una, como base el constructor es privado y se declara  una funcion estatica privada para poder validar si esta instancia ya existe, en caso de existir devuelve la misma instancia en caso de no la crea. Parece una variable GLOGAL, se complica el test unitario.
+- Patrones estructurales:
+	- Ayuda a configurar relaciones entre objeto.
+	1.- DECORATOR:
+		- Permite extender funcionalidades de una clase sin necesidad de recurrir de herencia. Composicion VS Herencia.
+		- Se crea una clase general y luego decoradores para que puedan servir a otras clases.
+		- Los decoradores son componentes y tambien tiene un componente dentro.
+		- Se debe tener bien mapeado el orden de los decoradores.
+- Patrones de comportamiento:
+	- Ayuda con la interaccion entre clases u objetos
+	1.- STRATEGY:
+		- Permite ejecutar diferentes logicas de forma indiferente, depende de las abstracciones. Por ejemplo crear metodos generales en interfaces para poder usar un mismo de forma independiente.
+	2.- OBSERVER:
+		- Se necesita notificar cambios de estado a un objeto, es decir hay un objeto observable y un observador.
+		
+PATRONES DE ARQUITECTURA:
+
+MONOLITOS:
+- Complejos de escalar y modificar.
+- Escalamiento Horizontal
+
+SOA:
+- Orientada a servicios.
+- Como monolitos independientes.
+- Todo debe coordinarse perfectamente y no hay mucha libertad para el desarrollo.
+- Como integra todo en uno solo, existe aun el problema de la escalabilidad.
+- Escalamiento vertical
+
+MICROSERVICIOS:
+- Desarrollo de forma independente tanto en tecnologia como equipos de desarrollo.
+- Menos tiempo en desplegar una solucion.
+- Ya no se limita a una sola tecnologia.
+- Cada servicio ejecuta su propio proceso.
+- Centrados en el negocio.
+- DEVOPS Incluido.
+- Resilencia (tolerancia a fallos)
+- Correcta gestión de transaccionalidad.
+
+	PATRONES:
+	1.- DESCROMPOSICION:
+		- Descomposicion por capacidad del negecio:
+			- Mas va apuntado a la necesidad del negocio en si, independientemente de la tecnologia que se pueda implementar.
+		- Patron por subdominios (DDD):
+			- 
+		- Patron Strangle
+			- Cuando se haccen migraciones de onpremises a cloud permite ajustar las funcionalidades a microservicios -
+	2.- INFRAESTRUCTURA:
+		- Configuracion centralizada:
+			- Un lugar donde estan centralizadas todas las configuraciones, CONFIG SERVER, donde esten los archivos yaml.
+		- Service discover:
+			- Es el patron donde se da la responsabilidad en un lugar unico todos los microservicios registrados y se notifica cuando el microservicio esta o no disponible. EUREKA Server
+		- Balanceo de carga:
+			- Define a que instancia determinada se debe realizar una peticion en base a la estrategia planeada.
+		- Reintento / Circuit Breaker:
+			- Se garantiza la disponibilidad del servicio, se reintenta en ciertos reintentos y el circuitbreaker luego de un cierto cantidad reintentos, puede terminar la peticion o esperar la disponibilidad del servicio.
+		- Green Blue:
+			- Aumenta la disponbilidad de la infraestructura al tener en diferentes regiones disponibles los servicios.
+	3.- INTEGRACION:
+		- API GATEWAY:
+			- Un punto unico de acceso a la infraestructura de microservicios, expuestos por APIs, funciones de loggin, request o response manipulables.
+		- PUBLICADOR SUSCRIPTOR:
+			- Las aplicaciones estan suscritas a eventos
+		- COREOGRAFIA Y ORQUESTACION:
+			- Son las responsabilidades que se le asignan a los microservicios, acceso a datos, procesamiento de informacion, publicacion de informacion, etc.
+		- SAGA:
+			- Implementar soluciones para evitar problemas de transaccionalidad.
+	4.- ACCESO A DATOS:
+		- INDEX TABLE:
+			- Indice de acceso a datos.
+		- SHARD:
+			- Segmentamiento de la informacion
+		- UNA BASE DE DATO POR SERVICIO.
+			- Deben ser independientes y escalables, depender en lo menos posible de datos de otros microservicios.
+		- CQRS:
+			- Separar lectura y escritura de datos.
+	5.- OBSERVABILIDAD:
+		- LOGS:
+			- Centralizar los logs, por ejemplo ELK.
+		- MONITOREO PUNTO FINAL:
+			- Valida si los microservicios si estan disponibles o no.
+		- METRICAS DE RENDIMIENTO:
+			- KPI de negocio, para ciertos objetivos de negocio.
+		- TRACING DISTRIBUIDO:
+			- Darle seguimiento al request del microservicio.
+	6.- INTEGRACION CON SERVICIOS EXTRENOS:
+		- UN BACKEND POR FRONTEND:
+			- No se debe un solo backend para 2 front como movil o web.
+		- CAPA ANTICORRUPCION:
+			- Como se debe integrar con servicios externos desde cero, que los contratos no rompan nuestros servicios. un microservicio intermedio entre servicios externos y nuestros.
+			
+
+HERRAMIENTAS DE MICROSERVICIOS:
+1.- Cache distribuida (REDIS | HAZELCAST):
+	- Es una memoria en cache compartida por varios servidores de aplicaciones, que se mantiene como un servicio externo a estos servidores.
+	- Mejora el rendimiento
+	- Permite aumentar throughput (Cantidad de procesamiento de datos).
+	- Reduccion de costo en cloud.
+	- Desempeño predecible.
+	- Control de sesiones.
+	- KEY + VALUE
+	- Tiempo de vida
+
+2.- Mensajeria de datos:
+	- KAFKA
+	
+3.- Centralizacion de configuracion:
+	- ZOOKEEPER
+	
+4.- Bases de datos:
+	- MYSQL / POSTGRESQL
+	
+5.- Almacenamiento distribuido:
+	- ELASTICSEARCH
+	
+6.- DOCKER / KUBERNETS
+	
+SPRING BOOT:
+1.- SPRING CACHE:
+	- @Cacheable: Guardar y obtener elementos
+	- @CachePut: Actualizar
+	- @CacheEvict: Eliminar
+	- @EnableCaching: habilitar uso de cache.

@@ -1,0 +1,278 @@
+JavaScrpt Interview
+
+Diferences between Var, let and Const
+
+Var
+
+	*	Var is globally scoped
+	*	Can be redeclared
+	*	Can be declared without initialization
+	*	Can be updated
+
+Let
+
+	*	Is block scoped
+	*	Cannot be re-declared within its scope
+	*	Can be declared without initialization
+	*	Can be update
+
+Const
+
+	*	Is block scoped
+	*	Cannot be re-declared within its scope
+	*	Must be initialized at the time of declaration
+	*	Can never be updated
+
+-------------------------------------------------------------------------------------------------------------
+
+What are the different data types present in javascript?
+
+	To know the type of a JavaScript variable, we can use the typeof operator.
+
+	*	Number
+	*	String
+	*	BigInt
+	* 	Boolean
+	*	Null
+	*	Undefined
+	*	Objects
+	*	Symbols
+
+
+-------------------------------------------------------------------------------------------------------------
+== vs === in JavaScript
+
+== only checks for the value
+
+=== checks for value + type
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain Hoisting in javascript.
+
+*	Hoisting is the default behaviour of javascript where all the variable and function declarations are moved on top.
+
+*	To avoid hoisting, you can run javascript in strict mode by using “use strict” on top of the code
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain Implicit Type Coercion in javascript.
+
+Implicit type coercion in javascript is the automatic conversion of value from one data type to another. It takes place when the operands of an expression are of different data types.
+
+-------------------------------------------------------------------------------------------------------------
+
+Is javascript a statically typed or a dynamically typed language?
+
+	JavaScript is a dynamically typed language. In a dynamically typed language, the type of a variable is checked during run-time in contrast to a statically typed language, where the type of a variable is checked during compile-time.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is NaN property in JavaScript?
+
+	NaN property represents the “Not-a-Number” value. It indicates a value that is not a legal number.
+
+-------------------------------------------------------------------------------------------------------------
+Explain passed by value and passed by reference.
+
+	In JavaScript, primitive data types are passed by value and non-primitive data types are passed by reference.
+
+-------------------------------------------------------------------------------------------------------------
+
+What do you mean by strict mode in javascript and characteristics of javascript strict-mode?
+
+	*	Duplicate arguments are not allowed by developers.
+	*	In strict mode, you won't be able to use the JavaScript keyword as a parameter or function name.
+	*	The 'use strict' keyword is used to define strict mode at the start of the script. Strict mode is supported by all browsers.
+	*	Engineers will not be allowed to create global variables in 'Strict Mode.
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain Higher Order Functions in javascript.
+
+	Functions that operate on other functions, either by taking them as arguments or by returning them, are called higher-order functions.
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain “this” keyword.
+
+The “this” keyword refers to the object that the function is a property of.
+
+The value of the “this” keyword will always depend on the object that is invoking the function.
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain call(), apply() and, bind() methods.
+
+Call()
+
+	*	call() method allows an object to use the method (function) of another object.
+	*	call() accepts arguments:
+
+Apply()
+
+	*	The apply method is similar to the call() method. The only difference is that,
+	*	call() method takes arguments separately whereas, apply() method takes arguments as an array.
+
+bind():
+
+	*	This method returns a new function, where the value of “this” keyword will be bound to the owner object, which is provided as a parameter.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the difference between exec () and test () methods in javascript?
+
+	test () and exec () are RegExp expression methods used in javascript. 
+
+	*	We'll use exec () to search a string for a specific pattern, and if it finds it, it'll return the pattern directly; else, it'll return an 'empty' result.
+
+	*	We will use a test () to find a string for a specific pattern. It will return the Boolean value 'true' on finding the given text otherwise, it will return 'false'.
+
+-------------------------------------------------------------------------------------------------------------
+
+	What is currying in JavaScript?
+
+	*	Currying is an advanced technique to transform a function of arguments n, to n functions of one or fewer arguments.
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain Closures in JavaScript.
+
+	Closures are an ability of a function to remember the variables and functions that are declared in its outer scope.
+	This ability of a function to store a variable for further reference even after it is executed is called Closure.
+
+-------------------------------------------------------------------------------------------------------------
+
+What are callbacks?
+
+	A callback is a function that will be executed after another function gets executed. They can be used as an argument of another function, can be returned by another function, and can be used as a property of an object.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What is DOM?
+
+	*	DOM stands for Document Object Model.  DOM is a programming interface for HTML and XML documents.
+	*	When the browser tries to render an HTML document, it creates an object based on the HTML document called DOM. Using this DOM, we can manipulate or change various elements inside the HTML document.
+
+-------------------------------------------------------------------------------------------------------------
+
+What do you mean by BOM?
+
+	Browser Object Model is known as BOM. It allows users to interact with the browser. A browser's initial object is a window. As a result, you may call all of the window's functions directly or by referencing the window. The document, history, screen, navigator, location, and other attributes are available in the window object.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+What are arrow functions?
+
+	They provide us with a new and shorter syntax for declaring functions. 
+	Arrow functions can only be used as a function expression.
+	The biggest difference between the traditional function expression and the arrow function is the handling of this keyword.
+	This keyword always refers to the object that is calling the function.
+	In the arrow functions, there is no binding of this keyword. 
+
+-------------------------------------------------------------------------------------------------------------
+
+What do mean by prototype design pattern?
+
+	The Prototype Pattern produces different objects, but instead of returning uninitialized objects, it produces objects that have values replicated from a template – or sample – object.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the rest parameter and spread operator?
+
+Rest parameter ( … ):
+
+	*	It provides an improved way of handling the parameters of a function.
+	*	Using the rest parameter syntax, we can create functions that can take a variable number of arguments.
+
+Spread operator (…): Although the syntax of the spread operator is exactly the same as the rest parameter, the spread operator is used to spreading an array, and object literals.
+
+-------------------------------------------------------------------------------------------------------------
+
+What is the use of promises in javascript?
+
+	*	Promises are used to handle asynchronous operations in javascript.
+
+	Promise object has four states -
+
+		Pending - Initial state of promise. This state represents that the promise has neither been fulfilled nor been rejected, it is in the pending state.
+
+		Fulfilled - This state represents that the promise has been fulfilled, meaning the async operation is completed.
+
+		Rejected - This state represents that the promise has been rejected for some reason, meaning the async operation has failed.
+
+		Settled - This state represents that the promise has been either rejected or fulfilled.
+
+	A promise is created using the Promise constructor which takes in a callback function with two parameters, resolve and reject respectively.
+
+		then() method is used to access the result when the promise is fulfilled.
+
+		catch() method is used to access the result/error when the promise is rejected. In the code below, we are consuming the promise:
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain WeakSet in javascript.
+
+	*	Weakset contains only objects and no other type.
+	*	An object inside the weakset is referenced weakly. This means, that if the object inside the weakset does not have a reference, it will be garbage collected.
+	*	Unlike Set, WeakSet only has three methods, add() , delete() and has() .
+
+-------------------------------------------------------------------------------------------------------------
+
+Why do we use callbacks?
+
+Callbacks are a technique of ensuring that a particular code does not run until another code has completed its execution.
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Explain WeakMap in javascript.
+
+	*	The keys and values in weakmap should always be an object.
+	*	If there are no references to the object, the object will be garbage collected.
+-------------------------------------------------------------------------------------------------------------
+
+What is Object Destructuring?
+
+	Object destructuring is a new way to extract elements from an object or an array.
+
+
+-------------------------------------------------------------------------------------------------------------
+What is a Temporal Dead Zone?
+
+	Temporal Dead Zone is a behaviour that occurs with variables declared using let and const keywords. It is a behaviour where we try to access a variable before it is initialized.
+
+-------------------------------------------------------------------------------------------------------------
+
+JavaScript Array Methods
+
+The most frequently used array methods in JS are: 
+
+*	map 	:	creates a new copy of the original array and can be modified it
+*	filter 	:	creates a new array with elements that meet the given condition(s)
+*	find 
+*	reduce 
+*	forEach	:	Only iterate the elements
+
+-------------------------------------------------------------------------------------------------------------
+
+Diference between map and forEach
+
+map
+
+	1.-	It return a new array
+	2.- You can do chaining of array methods
+
+forEach
+
+	1.-	It doesn't return a new array 
+	2.- You cannot do chaining of array methods
+
+
+
+
+
+

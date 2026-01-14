@@ -1,0 +1,247 @@
+Java Collections
+
+List
+	
+	*	ArrayList
+	*	LinkedList
+
+Set
+
+	*	HashSet
+	*	TreeSet
+
+Map
+
+	*	HashMap
+	*	TreeMap
+
+
+ArrayList vs LinkedList
+
+Topic							ArrayList							LinkedList
+
+Ordering						•	Ordered by index 				•	Ordered as a linked element
+
+
+Structure manipulation
+performance						•	Slower 							•	Faster
+
+Reads performance				•	Faster 							•	Slower
+
+Behavior						•	Behaves as a list 				•	list, queue and stack
+
+
+Best fit						•	Mostly read					
+									operations/access by Index		•	Changes on structural nodes
+																		add delete
+																	•	tail /head operations
+
+
+
+HashMap vs TreeMap
+
+
+Topic								HashMap							TreeMap
+
+Ordering							•	Not ordered 				•	Sorted
+
+Allow null elements					•	Key --> only one null		•	Key --> not allowed
+									•	Value --> any number		•	Value --> any number
+																	
+
+Performance 						•	Faster than TreeMap 		•	Slower than HashMap
+									(not ordering)					(ordering)
+
+
+Inner Data Structure				•	HashTable					•	Red-Black Tree
+
+
+Best fit							•	Key value unordered			•	Key value ordered elements
+									elements
+
+
+
+
+
+HashSet vs TreeSet
+
+Topic								HashSet							TreeSet
+
+Inner Data structure				•	HashMap 					•	TreeMap
+
+Ordering							•	Not ordered 				•	Sorted
+
+Allow null elements					•	Allowed 					•	Not Allowed
+
+Performance							•	Faster than TreeSet 		•	Slower than HashSet
+
+Best fit							•	Unique non ordered			•	Unique ordered
+									elements						elements
+
+
+
+-------------------------------------------------------------------------------------------------------------
+
+Hierarchy
+
+(1)		--> 		Iterable (Interface) 							--> 		root
+
+(2)		-->			Collection (Extends)							-->			Iterable
+	
+(3)		-->			List, Queue, Set (Extends)						-->			Collections
+
+(4)		-->			ArrayList, LinkedList, Vector (Implement)		-->			List	
+
+(5)		-->			Stack	(Extends)								-->			Vector
+
+(6)		-->			PriorityQueue	(Implements)					-->			Queue
+
+(7)		-->			Deque	(Extends)								-->			Queue
+
+(8)		-->			ArrayDeque (Implements)							-->			Deque
+
+(9)		-->			HashSet, LinkedHashSet (Implements)				-->			Set
+
+(10)	-->			SortedSet (Extends)								-->			Set
+
+(11)	-->			TreeSet (Implements)							-->			SortedSet
+
+
+
+Iterator
+
+	*	The iterator interface provides the facilty of iterating elements only in a forward direction.
+
+	Methods
+
+		*	public boolean hasNext()
+		*	public Object next()
+		*	public void remove()
+
+Iterable
+
+	*	The iterable interface is the root interface for all the collections classes. The Collection interface along with all this sub classes also implement the iterable interface
+
+	Methods
+
+		*	Iterator<T> iterator()
+
+
+Collection 
+
+	*	Collection Interface is implemented by all classes in the collection framework and declares the methods that every collection  will contain
+
+	Methods
+
+		*	Boolean	add(Object obj)
+		*	Boolean	addAll(Object obj)
+		*	void clear()
+		*	etc
+
+
+List
+
+	*	Is an interface that extends of collection and contain ordered of elements including duplicate values
+
+	ArrayList
+
+		*	Is the implementation of List interface where the elements can be dinamically added or removed from the list
+
+		*	The size of the list increased dinamically 
+
+	LinkedList
+
+		*	Is a sequence of links wich contains items
+		*	Each link contains a connection to another link
+
+		Singly
+
+			*	Each node in the list stores the data of the node and a pointer or reference to the next node in the list.
+
+		Doubly
+
+			*	Has two references: one to the next node and another to previous node.
+
+	Vector
+
+		*	Similar that ArrayList only Vector is Syncronized (ThreadSafe)
+		*	The elements can be accessed via an index.
+
+Queue
+
+	*	FIFO: First In First Out.
+
+	Methods
+
+		*	boolean offer(object)
+		*	Object poll()			-->		Remove the head of the Queue
+		*	Object peek()			-->		Obtaining the head of the Queue
+		*	Object element()
+
+
+Set
+
+	*	Is a collection that cannot contain duplicate elements
+
+	HashSet
+
+		*	HashSet class creates a collection that use a hash table for storage.
+		*	It uses a mechanism hashing to store elements
+
+	LinkHashSet
+
+		*	Is a HashTable and LinkedList implementation of a set interface
+		*	Cointain only  unique elements
+
+	TreeSet
+
+		*	Implements the Set interface that uses a tree as storage
+		*	The object of this class are unique and are stored in the ascending order.
+		
+
+
+
+-------------------------------------------------------------------------------------------------------------
+
+
+Difference between list an set
+
+
+list 	
+
+	It allow duplicate duplicate object
+	To acces the object is for index
+
+
+Set 
+
+	It doesn't allow duplicate object
+	Use it when yuo need distinct element 
+
+
+-------------------------------------------------------------------------------------------------------------
+
+
+Difference between ArrayList and LinkedList
+
+ArrayList
+
+	*	It internally uses a dynamic array to store the elements
+	*	Manipulation with ArrayList is slow because it internally usses an array. if any element is removed from the array all the bits are shifted in memory
+	*	ArrayList us better for storing and accesing data
+
+
+LinkedList
+
+	*	It internally uses a doubly linked list to store the elements
+	*	Manipulation with LinkedList is faste than the Array list because it uses a doubly linked list, son no bit shifting is required in memory
+	* It's better for manipulating data 
+
+
+
+
+
+
+
+
+

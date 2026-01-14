@@ -1,0 +1,92 @@
+Angular Forms
+
+	*	Angular provides two different approaches to handling user input through forms: reactive and template-driven.
+
+	FORMS					DETAILS
+
+	Reactive forms			
+
+		*	Provide direct, explicit access to the underlying forms object model. Compared to template-driven forms, they are more robust: they're more scalable, reusable, and testable. If forms are a key part of your application, or you're already using reactive patterns for building your application, use reactive forms.
+
+
+	Template-driven forms	
+
+		*	Rely on directives in the template to create and manipulate the underlying object model. They are useful for adding a simple form to an app, such as an email list signup form. They're straightforward to add to an app, but they don't scale as well as reactive forms. If you have very basic form requirements and logic that can be managed solely in the template, template-driven forms could be a good fit.
+
+
+									REACTIVE											TEMPLATE-DRIVEN
+
+
+	Setup of form model				Explicit, created in component class	I			Implicit, created by directives
+	Data model						Structured and immutable							Unstructured and mutable
+	Data flow						Synchronous											Asynchronous
+	Form validation					Functions											Directives
+
+
+	Scalability
+
+		*	If forms are a central part of your application, scalability is very important. Being able to reuse form models across components is critical.
+		Reactive forms are more scalable than template-driven forms.
+
+
+	Setup in reactive forms
+
+		*	With reactive forms, you define the form model directly in the component class. The [formControl] directive links the explicitly created FormControl instance to a specific form element in the view, using an internal value accessor.
+
+			import { Component } from '@angular/core';
+			import { FormControl } from '@angular/forms';
+
+			@Component({
+			  selector: 'app-reactive-favorite-color',
+			  template: `
+			    Favorite Color: <input type="text" [formControl]="favoriteColorControl">
+			  `
+			})
+			export class FavoriteColorComponent {
+			  favoriteColorControl = new FormControl('');
+			}
+
+	Setup in template-driven forms
+
+		*	In template-driven forms, the form model is implicit, rather than explicit. The directive NgModel creates and manages a FormControl instance for a given form element.
+
+			import { Component } from '@angular/core';
+
+			@Component({
+			  selector: 'app-template-favorite-color',
+			  template: `
+			    Favorite Color: <input type="text" [(ngModel)]="favoriteColor">
+			  `
+			})
+			export class FavoriteColorComponent {
+			  favoriteColor = '';
+			}
+
+	Mutability of the data model
+
+
+		FORMS					
+
+		Reactive forms			
+
+			*	Keep the data model pure by providing it as an immutable data structure. Each time a change is triggered on the data model, the FormControl instance returns a new data model rather than updating the existing data model. This gives you the ability to track unique changes to the data model through the control's observable. Change detection is more efficient because it only needs to update on unique changes. Because data updates follow reactive patterns, you can integrate with observable operators to transform data.
+
+
+		Template-driven forms	
+
+			*	Rely on mutability with two-way data binding to update the data model in the component as changes are made in the template. Because there are no unique changes to track on the data model when using two-way data binding, change detection is less efficient at determining when updates are required.
+
+
+	Form validation
+
+		Reactive forms	
+
+			*	Define custom validators as functions that receive a control to validate
+
+
+		Template-driven forms	
+
+			*	Tied to template directives, and must provide custom validator directives that wrap validation functions
+
+
+

@@ -1,0 +1,13 @@
+Passive voice
+
+Tense						Active						Passive
+
+present simple				I make a cake.				A cake is made (by me).
+present continuous			I am making a cake.			A cake is being made (by me).
+past simple					I made a cake.				A cake was made (by me).
+past continuous				I was making a cake.		A cake was being made (by me).
+present perfect				I have made a cake.			A cake has been made (by me).
+pres. perf. continuous		I have been making a cake.	A cake has been being made (by me).
+past perfect				I had made a cake.			A cake had been made (by me).
+future simple				I will make a cake.			A cake will be made (by me).
+future perfect				I will have made a cake.	A cake will have been made (by me).

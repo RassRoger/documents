@@ -1,0 +1,35 @@
+Microservices interview questions
+
+Write main features of Microservices.
+
+	Decoupling: Within a system, services are largely decoupled. The application as a whole can therefore be easily constructed, altered, and scalable
+
+	Componentization: Microservices are viewed as independent components that can easily be exchanged or upgraded
+
+	Business Capabilities: Microservices are relatively simple and only focus on one service
+
+	Team autonomy: Each developer works independently of each other, allowing for a faster project timeline
+
+	Continuous Delivery: Enables frequent software releases through systematic automation of software development, testing, and approval
+
+	Responsibility: Microservices are not focused on applications as projects. Rather, they see applications as products they are responsible for
+
+	Decentralized Governance: Choosing the right tool according to the job is the goal. Developers can choose the best tools to solve their problems
+
+	Agility: Microservices facilitate agile development. It is possible to create new features quickly and discard them again at any time.
+
+	5. What is the difference between cohesion and coupling ?
+
+		Cohesion refers to association and relationship within a module, highly cohesive means the component of module are tightly couple , changing one needs a change in other . This can be considered as one the factors while designing microservices. Something which changes together should be packaged together.
+
+		Coupling refers to association and relationship of one module with another. Usually a loosely coupled relationship is preferred for separate module so that those could change independently without impacting other.
+
+6. What are different tools which help in developing and maintaining Microservices ?
+
+	Below are some of the tools/technologies that I can think of for developing/maintaining Microservices:
+
+	Technologies for developing Services — REST APIs, GRAPH QL, Java, Python, NoseJs , SpringBoot, Databases etc.
+	Some Message Broker Systems — Kafka , Rabbit MQ, SQS, etc.
+	Containerization Technologies — Docker, ContainerD , etc.
+	Container Orchestration Technologies — Kubernetes , ECS, EKS, DockerSwarm , etc.
+	Some Automation and CI/CD Technologies — Github/GitLab , Jenkins, etc.
